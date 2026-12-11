@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="assets/icon.png" />
+    <title>批量Reels 使用教程</title>
+    <style>
+      /* ============ 主题变量：鼠尾草绿（方案 B 深绿左侧栏） ============ */
+      :root{
+        color-scheme:light;
+        --bg:#FDFBF4; --surface:#FFFFFF; --surface-soft:#F2F4EA; --surface-2:#EFF2E6;
+        --ink:#23281F; --body:#454C3F; --muted:#7C8471;
+        --accent:#7A9271; --accent-strong:#5C7355; --accent-deep:#3E4A37;
+        --accent-soft:#EFF2E6; --accent-num:#B9C6AC;
+        --border:#DDD8C4; --border-strong:#CBD3BC; --code-bg:#F2F4EA;
+        --mark-bg:#F5D90A; --mark-ink:#23281F; --flash-bg:#FDF0B8;
+        --warn-bg:#FBF3DC; --warn-ink:#6D5312; --warn-strong:#9A7414; --yes:#4E7A45;
+        --btn-primary-bg:#5C7355; --btn-primary-bg-hover:#4E6547; --btn-primary-ink:#FFFFFF;
+        --shot-bg:#FFFDF6; --shadow:0 2px 14px rgba(90,100,70,.08);
+        --nav-bg:rgba(253,251,244,.96);
+        --side-w:300px; --topbar-h:60px;
+        --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",Georgia,serif;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--body);
+        font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+        font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
+      }
+      img{max-width:100%}
+      a{color:var(--accent-strong);text-decoration:none}
+      code{
+        font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+        background:var(--code-bg);border:1px solid var(--border);
+        border-radius:4px;padding:.05em .4em;font-size:.88em;color:var(--ink);word-break:break-all;
+      }
+      strong{color:var(--ink)}
+
+      /* ---------- 左侧深绿导航栏 ---------- */
+      .sidebar{
+        position:fixed;left:0;top:0;bottom:0;width:var(--side-w);z-index:50;
+        background:var(--accent-deep);color:#E7EBDD;
+        padding:28px 24px 22px;display:flex;flex-direction:column;
+        overflow-y:auto;overscroll-behavior:contain;
+      }
+      .brand{display:flex;gap:13px;align-items:center}
+      .brand img{width:48px;height:48px;border-radius:12px;flex:0 0 auto}
+      .brand-text{min-width:0}
+      .brand h1{font-size:20px;line-height:1.25;color:#fff;margin:0;font-weight:700}
+      .brand p{font-size:12px;color:#B9C6AC;margin:3px 0 0;letter-spacing:.16em}
+      .menu-btn{
+        display:none;margin-left:auto;flex:0 0 auto;align-items:center;gap:7px;
+        min-height:40px;padding:8px 14px;border-radius:8px;cursor:pointer;
+        background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);
+        color:#fff;font:inherit;font-size:14px;font-weight:700;
+      }
+      .menu-btn svg{width:17px;height:17px}
+      .side-panel{display:flex;flex-direction:column;flex:1;min-height:0}
+
+      /* 搜索（栏内） */
+      .tutorial-search{margin:24px 0 2px}
+      .search-box{
+        display:flex;align-items:center;gap:8px;
+        background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+        border-radius:9px;padding:0 6px 0 13px;min-height:44px;
+      }
+      .search-box:focus-within{border-color:#B9C6AC;background:rgba(255,255,255,.13)}
+      .search-box>svg{width:15px;height:15px;flex:0 0 auto;stroke:#B9C6AC}
+      .search-box input{
+        flex:1;min-width:0;border:0;outline:0;background:transparent;
+        font:inherit;font-size:14px;color:#fff;padding:10px 0;
+      }
+      .search-box input::placeholder{color:#C9D2BC}
+      .search-clear{
+        flex:0 0 auto;border:0;cursor:pointer;display:none;align-items:center;justify-content:center;
+        background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:12.5px;font-weight:700;
+        border-radius:6px;padding:5px 9px;
+      }
+      .search-clear.visible{display:flex}
+      .search-results{
+        margin-top:10px;background:var(--surface);border:1px solid var(--border);
+        border-radius:10px;box-shadow:0 10px 30px rgba(20,26,16,.28);overflow:hidden auto;
+        max-height:min(52vh,520px);
+      }
+      .search-results[hidden]{display:none}
+      .search-results-head{
+        padding:10px 14px;background:var(--surface-soft);border-bottom:1px solid var(--border);
+        font-size:12.5px;line-height:1.6;color:var(--muted);
+        display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      }
+      .search-results-head b{color:var(--accent-strong)}
+      .search-result-item{
+        display:block;width:100%;text-align:left;background:var(--surface);border:0;cursor:pointer;
+        padding:11px 14px;border-bottom:1px solid var(--border);font:inherit;color:var(--body);
+      }
+      .search-result-item:last-child{border-bottom:0}
+      .search-result-item:hover,.search-result-item:focus-visible{background:var(--accent-soft);outline:none}
+      .search-result-chapter{display:block;font-size:12.5px;font-weight:700;color:var(--accent-strong);margin-bottom:2px;letter-spacing:.04em}
+      .search-result-text{display:block;font-size:14px;line-height:1.65;color:var(--body)}
+      .search-result-text mark,.tutorial-hit{
+        background:var(--mark-bg);color:var(--mark-ink);padding:0 2px;border-radius:2px;font-weight:700;
+      }
+      .search-empty{
+        margin:10px 0 0;background:rgba(255,255,255,.09);border:1px dashed rgba(255,255,255,.35);
+        border-radius:9px;padding:12px 14px;font-size:14px;color:#DCE6CF;text-align:center;
+      }
+      .search-empty[hidden]{display:none}
+      .search-target-flash{border-radius:6px;animation:searchFlash 1.8s ease}
+      @keyframes searchFlash{
+        0%{background:var(--flash-bg);box-shadow:0 0 0 6px var(--flash-bg)}
+        100%{background:transparent;box-shadow:none}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .search-target-flash{animation:none;background:var(--flash-bg)}
+        html{scroll-behavior:auto}
+      }
+
+      /* 目录分组 */
+      .toc-group{margin-top:20px}
+      .toc-group h3{
+        font-size:11.5px;letter-spacing:.22em;color:#9DB08F;font-weight:700;margin:0 12px 7px;
+      }
+      .toc-group a{
+        display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:8px;
+        color:#E7EBDD;font-size:14.5px;line-height:1.45;
+      }
+      .toc-group a .no{font-size:11.5px;font-weight:700;color:#8FA382;width:20px;flex:0 0 auto}
+      .toc-group a:hover{background:rgba(255,255,255,.08);color:#fff}
+      .toc-group a.active{background:var(--accent-strong);color:#fff;font-weight:700}
+      .toc-group a.active .no{color:#DCE6CF}
+      .side-foot{
+        margin-top:auto;font-size:12.5px;color:#9DB08F;line-height:1.7;
+        border-top:1px solid rgba(255,255,255,.16);padding-top:14px;
+      }
+      .toc-group:last-of-type{margin-bottom:18px}
+
+      /* ---------- 右侧：顶栏 + 内容 ---------- */
+      .wrap{margin-left:var(--side-w);min-width:0}
+      .topbar{
+        position:sticky;top:0;z-index:40;height:var(--topbar-h);
+        background:var(--nav-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+        border-bottom:1px solid var(--border);
+        display:flex;align-items:center;gap:14px;padding:0 40px;
+      }
+      .crumb{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .crumb b{color:var(--accent-deep);font-size:14.5px}
+      .topbar .sp{flex:1}
+      .btn-download{
+        display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+        font-size:13.5px;font-weight:700;line-height:1.2;
+        padding:9px 20px;border-radius:8px;cursor:pointer;min-height:40px;
+        transition:background .15s ease,border-color .15s ease,color .15s ease;
+      }
+      .btn-download svg{width:16px;height:16px;flex:0 0 auto}
+      .btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-ink);border:1px solid var(--btn-primary-bg)}
+      .btn-primary:hover{background:var(--btn-primary-bg-hover);border-color:var(--btn-primary-bg-hover)}
+      .btn-outline{background:#fff;color:var(--accent-strong);border:1px solid var(--accent-strong)}
+      .btn-outline:hover{background:var(--accent-soft)}
+      .layout{max-width:1240px;margin:0 auto;padding:34px 48px 70px}
+
+      /* 标题区 + 功能小卡 */
+      .hero-eyebrow{font-size:12px;letter-spacing:.32em;color:var(--accent);font-weight:700;margin:0}
+      .hero-title{
+        font-family:var(--serif);font-size:40px;line-height:1.15;font-weight:700;
+        letter-spacing:.03em;color:var(--ink);margin:8px 0 6px;
+      }
+      .hero-sub{margin:0;font-size:15.5px;line-height:1.75;max-width:860px}
+      .hero-sub b{color:var(--accent-deep)}
+      .hero-sub + .hero-sub{margin-top:6px}
+      .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 6px}
+      .feat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+      .feat h4{margin:0 0 6px;font-size:16px;color:var(--ink)}
+      .feat h4 .tag{
+        display:block;font-size:11px;font-weight:700;letter-spacing:.18em;
+        color:var(--accent);margin-bottom:5px;
+      }
+      .feat p{margin:0;font-size:13px;line-height:1.65;color:#6A7260}
+
+      /* ---------- 章节：步骤与截图左右并排 ---------- */
+      .chapter{padding:46px 0 8px;margin-bottom:10px;scroll-margin-top:calc(var(--topbar-h) + 14px)}
+      .chapter-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:start}
+      .chapter-grid.has-shots{grid-template-columns:minmax(320px,5fr) minmax(0,7fr)}
+      .ch-text{min-width:0;max-width:860px}
+      .has-shots .ch-text{max-width:none}
+      .ch-shots{min-width:0;display:flex;flex-direction:column;gap:22px;position:sticky;top:calc(var(--topbar-h) + 18px)}
+      .ch-head{display:block}
+      .ch-num{display:none}
+      .chapter-tag{
+        font-family:var(--serif);font-size:15px;letter-spacing:.2em;
+        color:var(--accent);font-weight:700;margin:0 0 4px;
+      }
+      .chapter h2{
+        font-family:var(--serif);font-size:27px;color:var(--ink);
+        margin:0 0 10px;line-height:1.35;font-weight:700;letter-spacing:.03em;
+      }
+      .ch-line{display:none}
+      .chapter .lead{font-size:15px;margin:0 0 14px;line-height:1.8}
+      .chapter h3{
+        font-size:17.5px;color:var(--ink);margin:26px 0 8px;font-weight:700;
+        display:flex;align-items:center;gap:10px;
+      }
+      .chapter h3::before{content:"";width:4px;height:19px;border-radius:2px;background:var(--accent);flex:0 0 auto}
+      .chapter p{margin:8px 0;line-height:1.9}
+      .chapter ul,.chapter ol{margin:8px 0;padding-left:1.35em}
+      .chapter li{margin:5px 0;line-height:1.85}
+      .chapter li::marker{color:var(--accent-strong);font-weight:700}
+      ol.steps{list-style:none;padding-left:0;counter-reset:step}
+      ol.steps li{counter-increment:step;position:relative;padding-left:38px;margin:12px 0;min-height:26px;line-height:1.65}
+      ol.steps li::before{
+        content:counter(step);position:absolute;left:0;top:2px;
+        width:25px;height:25px;border-radius:50%;background:var(--accent-strong);color:#fff;
+        font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+      }
+      .chapter-actions{
+        display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+        background:var(--accent-soft);border:1px solid var(--border);
+        border-radius:10px;padding:16px 18px;margin:18px 0 6px;
+      }
+      .chapter-actions p{margin:0;font-size:14.5px;flex:1 1 220px;line-height:1.75}
+      .chapter-actions p b{color:var(--accent-deep)}
+      .chapter-actions .btn-download{font-size:14.5px;padding:11px 22px;min-height:44px}
+
+      /* 截图卡 */
+      figure.shot{
+        margin:0;background:var(--shot-bg);border:1px solid var(--border);
+        border-radius:14px;padding:14px;
+      }
+      figure.shot button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+      figure.shot img{
+        display:block;width:100%;height:auto;border-radius:8px;
+      }
+      figure.shot figcaption{
+        font-size:12.5px;color:var(--muted);padding:10px 4px 2px;line-height:1.65;
+      }
+      figure.shot figcaption .fno{color:var(--accent-strong);font-weight:800}
+      figure.shot figcaption .zoom-hint{color:var(--muted);white-space:nowrap}
+
+      .note{
+        border-radius:10px;padding:13px 16px;margin:16px 0;font-size:15px;line-height:1.8;
+        background:var(--accent-soft);border:1px solid var(--border);
+      }
+      .note b{color:var(--accent-deep)}
+      .note.warn{background:var(--warn-bg);color:var(--warn-ink)}
+      .note.warn b{color:var(--warn-strong)}
+      .note p{margin:0}
+      .table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+      table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--surface)}
+      th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);line-height:1.7}
+      thead th{
+        background:var(--surface-soft);color:var(--accent-deep);font-weight:700;white-space:nowrap;
+        border-bottom:2px solid var(--accent);
+      }
+      tbody tr:last-child td{border-bottom:0}
+      td.q{font-weight:700;color:var(--ink);min-width:10em}
+      .yes{color:var(--yes);font-weight:700}
+      .no{color:var(--muted)}
+      .footer-note{
+        color:var(--muted);font-size:13.5px;line-height:1.8;
+        padding:26px 0 10px;margin-top:36px;border-top:1px solid var(--border);
+      }
+
+      /* 放大查看 */
+      .lightbox{
+        position:fixed;inset:0;background:rgba(13,14,12,.88);z-index:80;
+        display:none;align-items:center;justify-content:center;padding:22px;
+      }
+      .lightbox.open{display:flex}
+      .lightbox img{max-width:96vw;max-height:92vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+      .lightbox .close{
+        position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;
+        border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;
+        font-size:22px;line-height:1;cursor:pointer;
+      }
+      .lightbox .cap{
+        position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#E8E4D8;
+        font-size:14px;padding:0 20px;margin:0;
+      }
+
+      /* ---------- 窄屏：截图上下排 ---------- */
+      @media (max-width:1180px){
+        .feat-grid{grid-template-columns:repeat(2,1fr)}
+        .chapter-grid.has-shots{grid-template-columns:minmax(0,1fr)}
+        .ch-shots{position:static}
+        .has-shots .ch-text{max-width:860px}
+        figure.shot{max-width:860px}
+      }
+      @media (max-width:1020px){
+        :root{--side-w:264px}
+        .layout{padding:30px 32px 60px}
+        .topbar{padding:0 28px}
+      }
+      /* ---------- 手机：左栏收为顶部栏 + 可展开目录 ---------- */
+      @media (max-width:860px){
+        :root{--topbar-h:56px}
+        .sidebar{
+          position:sticky;top:0;bottom:auto;width:auto;padding:12px 16px;
+          overflow:visible;
+        }
+        .brand img{width:38px;height:38px;border-radius:9px}
+        .brand h1{font-size:17px}
+        .brand p{font-size:11px;margin-top:1px}
+        .menu-btn{display:inline-flex}
+        .side-panel{display:none}
+        .sidebar.open{max-height:100dvh;overflow-y:auto}
+        .sidebar.open .side-panel{display:flex;padding-bottom:8px}
+        .tutorial-search{margin-top:16px}
+        .search-results{max-height:46vh}
+        .side-foot{margin-top:18px}
+        .wrap{margin-left:0}
+        .topbar{top:62px;padding:0 16px;gap:10px}
+        .crumb{font-size:12.5px}
+        .crumb b{font-size:13.5px}
+        .btn-download{padding:8px 13px;font-size:13px}
+        .btn-download svg{display:none}
+        .layout{padding:24px 18px 54px}
+        .hero-title{font-size:32px}
+        .chapter{padding-top:38px;scroll-margin-top:132px}
+        .chapter h2{font-size:23px}
+        td.q{min-width:0}
+      }
+      @media (max-width:560px){
+        .feat-grid{grid-template-columns:1fr}
+        th,td{padding:9px 10px;font-size:14px}
+        .crumb .crumb-root{display:none}
+        .topbar{gap:8px}
+        .btn-download{padding:8px 11px}
+      }
+      /* ---------- 打印 / PDF ---------- */
+      @media print{
+        @page{margin:16mm 14mm}
+        body{background:#fff !important;font-size:11.5pt;line-height:1.65}
+        .sidebar,.topbar,.chapter-actions,.lightbox,.zoom-hint{display:none !important}
+        .wrap{margin:0}
+        .layout{max-width:none;padding:0}
+        .hero-title{font-size:30pt}
+        .feat-grid{grid-template-columns:repeat(2,1fr)}
+        .chapter{padding:18px 0 10px;margin:0 0 8px;break-before:page;page-break-before:always}
+        .chapter:first-of-type{break-before:auto;page-break-before:auto}
+        .chapter-grid.has-shots{grid-template-columns:minmax(0,1fr)}
+        .ch-shots{position:static}
+        .chapter h2,.chapter h3{break-after:avoid;page-break-after:avoid}
+        figure.shot{break-inside:avoid;page-break-inside:avoid;margin:14px 0}
+        figure.shot button{cursor:default}
+        figure.shot img{max-width:100%;height:auto}
+        .feat,.note,.table-wrap{break-inside:avoid;page-break-inside:avoid}
+        a{color:#23281F;text-decoration:none}
+        .footer-note{padding:12px 0 0;border-top:none}
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="assets/icon.png" alt="批量Reels 软件图标" width="48" height="48" />
+        <div class="brand-text"><h1>批量Reels</h1><p>使 用 教 程</p></div>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidePanel" aria-label="展开或收起教程目录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          目录
+        </button>
+      </div>
+      <div class="side-panel" id="sidePanel">
+        <div class="tutorial-search" role="search">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input type="text" id="tutorialSearchInput" placeholder="搜索教程内容…" aria-label="搜索教程内容" autocomplete="off" />
+            <button type="button" class="search-clear" id="tutorialSearchClear" aria-label="清空搜索">清空</button>
+          </div>
+          <div class="search-results" id="tutorialSearchResults" hidden></div>
+          <p class="search-empty" id="tutorialSearchEmpty" hidden>没找到，换个词试试</p>
+        </div>
+        <nav id="tocNav" aria-label="教程目录">
+          <div class="toc-group"><h3>开始使用</h3>
+            <a href="#ch1"><span class="no">01</span>安装</a>
+            <a href="#ch2"><span class="no">02</span>快速上手五分钟</a>
+          </div>
+          <div class="toc-group"><h3>核心功能</h3>
+            <a href="#ch3"><span class="no">03</span>批量制作</a>
+            <a href="#ch4"><span class="no">04</span>大批量中心</a>
+            <a href="#ch5"><span class="no">05</span>模板中心</a>
+            <a href="#ch6"><span class="no">06</span>文案管理</a>
+          </div>
+          <div class="toc-group"><h3>设置与帮助</h3>
+            <a href="#ch7"><span class="no">07</span>设置与声明</a>
+            <a href="#ch8"><span class="no">08</span>常见问题</a>
+            <a href="#ch9"><span class="no">09</span>故障排查</a>
+            <a href="#ch10"><span class="no">10</span>更新方法</a>
+          </div>
+        </nav>
+        <div class="side-foot">共 10 章 · 9 张真实界面截图<br />运行环境：Windows／Mac</div>
+      </div>
+    </aside>
+
+    <div class="wrap">
+      <div class="topbar">
+        <span class="crumb"><span class="crumb-root">教程目录 ／ </span><b id="crumbCurrent">01 · 安装</b></span>
+        <span class="sp"></span>
+        <a class="btn-download btn-outline" href="assets/batch-reels-tutorial.pdf" download="批量Reels教程.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span>下载 PDF</span></a>
+        <a class="btn-download btn-primary js-latest-download" href="https://github.com/bstbuku-ship-it/batch-reels-app/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span class="js-latest-label">下载最新版</span></a>
+      </div>
+
+      <div class="layout">
+        <header class="hero">
+          <p class="hero-eyebrow">使 用 教 程</p>
+          <h1 class="hero-title">批量Reels</h1>
+          <p class="hero-sub"><b>批量制作竖屏 Reels：素材配文案字幕，一键批量导出。</b>把一堆素材、50 条文案和现成模板配好，一次导出一整批成品视频，不用一条条手动剪。</p>
+          <p class="hero-sub">给做竖屏短视频／Reels 的人用，尤其适合批量发信仰类图文口播帖：软件自动一条条配对、套字幕样式。截图可点击放大。</p>
+          <div class="feat-grid">
+            <div class="feat"><h4><span class="tag">核心</span>批量制作</h4><p>导入多条素材、配文案、选一个模板，一键批量导出，中途可暂停。</p></div>
+            <div class="feat"><h4><span class="tag">核心</span>大批量中心</h4><p>素材很多时按组分开，每组单独选模板，几组一起排队导出。</p></div>
+            <div class="feat"><h4><span class="tag">样式</span>模板中心</h4><p>共 76 个字幕模板，框选多选、一键停用，新模板自动提醒。</p></div>
+            <div class="feat"><h4><span class="tag">文字</span>文案管理</h4><p>50 行文案表格，图钉固定优先使用，神名自动高亮。</p></div>
+          </div>
+        </header>
+
+        <main>
+        <section class="chapter" id="ch1">
+          <div class="chapter-grid">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">01</span><div><p class="chapter-tag">第 一 章</p><h2>安装</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">批量Reels 是装在电脑上的软件，有 Windows 版和 Mac 版。不用登录账号，也不用先装别的软件——导出视频要用的 ffmpeg 已经自带在软件里了。只有在线模板和字体需要联网下载，第一次打开时保持联网即可。</p>
+
+          <div class="chapter-actions">
+            <p><b>还没下载软件？</b>点右边按钮下载最新版，按你的电脑选对应的安装包：Windows 选 exe 安装包，Mac 按芯片选（见下面说明）。</p>
+            <a class="btn-download btn-primary js-latest-download" href="https://github.com/bstbuku-ship-it/batch-reels-app/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+              <span class="js-latest-label">下载最新版</span>
+            </a>
+          </div>
+
+          <h3>1.1 Windows 安装</h3>
+          <ol class="steps">
+            <li>下载 Windows 安装包（exe 文件），双击打开。</li>
+            <li>安装界面是中文的，按提示一步步点「下一步」即可；<strong>安装位置可以自己改</strong>，想装到 D 盘就在这一步选好目录。</li>
+            <li>装完后桌面和开始菜单里会有「批量Reels」图标，双击就能打开。</li>
+          </ol>
+          <div class="note warn">
+            <p><b>弹出蓝色 SmartScreen 提示怎么办？</b>软件没有做数字签名，Windows 第一次运行会拦一下，这是正常的。点提示窗口里的<strong>「更多信息」</strong>，再点出现的<strong>「仍要运行」</strong>，就能正常打开，以后不会再拦。</p>
+          </div>
+
+          <h3>1.2 Mac 安装</h3>
+          <p>Mac 版有两个安装包，按芯片选，选错了打不开：</p>
+          <ul>
+            <li><strong>Apple 芯片</strong>（M1、M2、M3、M4 等）：下 Apple 芯片版。查芯片：点屏幕左上角苹果菜单 →「关于本机」，「芯片」一栏写 Apple 开头就是。</li>
+            <li><strong>Intel 芯片</strong>（老款 Mac）：下 Intel 版。「关于本机」里写 Intel 就是。</li>
+          </ul>
+          <ol class="steps">
+            <li>下载对应芯片的安装包，打开后按提示把软件拖进「应用程序」文件夹。</li>
+            <li>第一次打开时，如果系统提示「无法打开，因为无法验证开发者」，先别急着删——这是没签名软件的正常拦截。</li>
+            <li>在「应用程序」里<strong>右键点「批量Reels」→「打开」</strong>，弹窗里再点一次「打开」就能运行；如果还是被拦，去「系统设置 → 隐私与安全性」，在下面找到被拦的提示，点<strong>「仍要打开」</strong>。</li>
+          </ol>
+
+          <h3>1.3 几个先说清的点</h3>
+          <ul>
+            <li><strong>没有便携版</strong>：Windows 和 Mac 都是安装版，装好再用，不能拷个文件夹直接跑。</li>
+            <li><strong>自带 ffmpeg</strong>：不用自己另外安装。如果你的桌面上正好放着一个 ffmpeg，软件启动时会弹窗问你用哪一个，按你的习惯选；拿不准就选软件自带的。</li>
+            <li><strong>不用登录</strong>：打开就能用，没有账号、没有激活码。</li>
+            <li><strong>需要联网的地方</strong>：在线模板和字体要联网下载；模板都下好之后，日常批量导出不依赖网络。</li>
+          </ul>
+        
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch2">
+          <div class="chapter-grid has-shots">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">02</span><div><p class="chapter-tag">第 二 章</p><h2>快速上手五分钟</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">先用最短的路跑通一次：导入素材 → 选模板 → 看预览 → 一键导出。五分钟做出第一批成品，后面几章再细讲每个页面。</p>
+<h3>2.1 五步做出第一批</h3>
+          <ol class="steps">
+            <li>打开软件，左边栏默认停在<strong>「批量制作」</strong>。左边栏一共五页：批量制作、大批量中心、文案管理、模板中心、设置中心。</li>
+            <li>点右上角<strong>「批量导入素材」</strong>，在文件窗口里一次多选你的素材（窗口里能看缩略图）；直接把素材<strong>拖到页面上</strong>也可以。素材会按文件名顺序和文案一一配对。</li>
+            <li>点<strong>「选择模板」</strong>那一行，挑一个顺眼的模板（比如 01 号）。右边预览立刻能看到字幕长什么样。</li>
+            <li>看右边预览：点素材小图能在右边预览这一条，点「上一个／下一个」翻文案；水印、智能音量这些开关就在主界面上（第 3 章细讲）。</li>
+            <li>点<strong>「批量导出成品Reels」</strong>，选好存放位置，软件开始一条条导出，按钮上显示进度。成品是竖屏 1080×1920，导出完去你选的文件夹里看。</li>
+          </ol>
+          <div class="note">
+            <p><b>导出几条由谁决定？</b>素材数和文案数取小的那个：12 个素材配 50 条文案，就导出 12 条。页面顶部四张卡片会把「已导入素材、预计导出、文案、导出规格」写清楚，导出前先扫一眼。</p>
+          </div>
+
+          
+        
+            </div>
+            <div class="ch-shots">
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看批量制作主界面截图">
+              <img src="assets/shot-1.jpg" width="2048" height="1280" alt="批量制作主界面：导入 12 个素材，预计导出 12 条，选了 01 号模板，右边预览字幕和水印" />
+            </button>
+            <figcaption><span class="fno">图 1｜批量制作主界面</span>：已导入 12 个素材、预计导出 12 条，当前模板是 01 号，右边预览里能看到标题、正文字幕和右上角水印；智能音量开关在预览上方，水印设置在中间。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch3">
+          <div class="chapter-grid has-shots">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">03</span><div><p class="chapter-tag">第 三 章</p><h2>批量制作</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">「批量制作」是日常用得最多的一页：一批素材配一批文案，套同一个模板，一键全部导出。这一章把这一页从上到下讲清。</p>
+
+          <h3>3.1 导入素材与配对</h3>
+          <ul>
+            <li><strong>批量导入</strong>：点「批量导入素材」，在系统文件窗口里多选；也可以把素材直接拖到页面上。文件夹名软件会自动读取，导出时用来给成品文件夹命名。</li>
+            <li><strong>按文件名顺序配对</strong>：素材按文件名顺序，和文案一条对一条。想调整配对，点开下面「50 条文案」列表，在里面改。</li>
+            <li><strong>点小图看预览</strong>：素材排成小图网格，点任意一张，右边预览显示这一条配上文案和模板的样子；小图右下角的 × 是删掉这一条。</li>
+            <li><strong>删错了</strong>：「删除全部素材」会清空这一批，重新导入即可。<strong>素材不保存</strong>——每次打开软件素材区都是新的，关掉再开要重新导入；设置和文案预设是保存的，不用重填。</li>
+          </ul>
+
+          <h3>3.2 选模板、看预览</h3>
+          <ul>
+            <li>点<strong>「选择模板」</strong>一行展开，挑一个模板，当前选的会写在标题里（比如「当前：01 墨绿书卷」）。模板怎么管理、停用不喜欢的，见第 5 章。</li>
+            <li>右边预览区点<strong>「播放」</strong>能播这一条；「上一个／下一个」翻看不同文案配出来的效果；播放按钮旁边的喇叭图标决定预览时出不出声，点一下开关。</li>
+            <li><strong>导出时长</strong>：预览区播放那一行中间的「导出 12秒」胶囊，点开选每条成品播多长。<strong>截取起点</strong>：素材开头不好的，把滑杆往后拖，预览固定播选定时长那一段，导出就截这一段，每条文案单独记。</li>
+            <li>模板里的文字如果太长放不下，软件会<strong>自动缩小字号</strong>塞进去，不会溢出画面，不用你手动改。</li>
+          </ul>
+
+          <h3>3.3 智能音量、水印、导出音量</h3>
+          <p>这几个开关都在<strong>主界面</strong>上，不在设置页里：</p>
+          <ul>
+            <li><strong>智能音量</strong>：预览区右上角的开关。开着时软件自动把每条素材的音量拉齐，免得一批成品一条大声一条小声。</li>
+            <li><strong>水印</strong>：中间一行，勾「开启水印」后填水印文字（比如频道名），还能选字号、样式（比如半透明黑底白字）和位置（比如右上角）。预览里立刻能看到。</li>
+            <li><strong>导出音量（总）</strong>：预览区下方的滑杆，整体调这一批成品的音量大小。</li>
+          </ul>
+
+          <h3>3.4 一键导出：进度、暂停、日志</h3>
+          <ol class="steps">
+            <li>点<strong>「批量导出成品Reels」</strong>，选一个存放位置。软件会在那里新建一个成品文件夹（名字带日期和素材文件夹名），成品都放进去。</li>
+            <li>导出中<strong>按钮上直接显示进度</strong>（比如「正在导出 4／12 条」），页面顶部也有进度条；需要停一下就点<strong>「暂停导出」</strong>，之后可以继续，不用从头来。</li>
+            <li>页面最底部是<strong>日志</strong>：几点几分导入了多少素材、导出到哪个文件夹、哪一条出了什么问题，都一行行记着。出问题先看日志（第 9 章）。</li>
+            <li>成品规格固定竖屏 <strong>1080×1920、恒定 30 帧、保留原声</strong>，不用你设置。成品文件名按文案管理里的导出名来（第 6 章）。</li>
+          </ol>
+
+          
+        
+            </div>
+            <div class="ch-shots">
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看导出进度截图">
+              <img src="assets/shot-8.jpg" width="2048" height="1280" alt="导出进行中：顶部进度条和暂停导出按钮，底部日志记录导出到哪个文件夹" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 2｜导出进度</span>：导出时顶部有进度条和「暂停导出」按钮，底部日志一行行记录正在导出哪一条、成品放在哪个文件夹。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch4">
+          <div class="chapter-grid has-shots">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">04</span><div><p class="chapter-tag">第 四 章</p><h2>大批量中心</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">素材量大、或者想让不同素材用不同模板时，用「大批量中心」：把素材分成几组，每组单独选模板、配文案，几组排成一队一起导出，看总进度。</p>
+
+          <h3>4.1 建组、加组</h3>
+          <ul>
+            <li><strong>「添加一个组」</strong>：加一组，选这个组的素材文件夹。</li>
+            <li><strong>「批量添加多个组」</strong>：一次把多个素材文件夹加进来，每个文件夹自动成一组，组多时用这个最快。</li>
+            <li><strong>导出目录</strong>：页面顶部先选好成品放哪，点「更改」换位置。没选导出文件夹是开始不了的常见原因（第 9 章）。</li>
+            <li>顶部四张卡片汇总：素材组数、素材总数、预计导出条数、已完成组数，一眼看清这一大批的规模。</li>
+          </ul>
+
+          <h3>4.2 每组单独设置</h3>
+          <p>表格里一行是一组，从左到右：组、素材文件夹、素材数、<strong>模板</strong>（带随机按钮）、<strong>文案配对</strong>、<strong>导出时长</strong>、<strong>状态</strong>、删组。</p>
+          <ul>
+            <li><strong>模板</strong>：每组可以选不一样的模板，比如第 1 组用 01 号、第 2 组用 41 号。</li>
+            <li><strong>随机</strong>：选「顺序」就按文案顺序配；也可以让这一组随机配文案。</li>
+            <li><strong>状态</strong>：每组现在到哪一步写得很清楚——「待加载」「加载完成」「制作中」「制作完成」。没加载的组要先点「开始加载」，加载完才能开始制作。</li>
+            <li><strong>「选择文案」</strong>：给这一大批选要用哪套文案（文案本身在第 6 章管理）。</li>
+            <li>右边预览区的喇叭图标决定预览时出不出声，点一下开关。</li>
+          </ul>
+
+          <h3>4.3 开始批量制作</h3>
+          <ol class="steps">
+            <li>确认每组都加载完成、都选了模板，导出目录也选好了。</li>
+            <li>点右上角<strong>「开始批量制作」</strong>，几组按顺序一条条导出，顶部看总进度，每组状态实时更新。</li>
+            <li>中途同样可以暂停、继续。某组出问题，日志里会逐组写明原因，其他组不受影响。</li>
+          </ol>
+          <div class="note">
+            <p><b>「开始制作」点不动？</b>多半是某一组还没选模板、没加载，或者导出文件夹没选。看页面提示和底部日志，逐组把缺的补上；实在不想逐组选模板，弹窗里可以选择随机分配模板。细则见第 9 章。</p>
+          </div>
+
+          
+        
+            </div>
+            <div class="ch-shots">
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看大批量中心截图">
+              <img src="assets/shot-2.jpg" width="2048" height="1280" alt="大批量中心：4 组共 40 条素材，每组单独选模板和时长，状态有制作完成、制作中、待加载" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 3｜大批量中心</span>：4 组共 40 条素材，每组单独选模板、随机方式和导出时长；状态一栏能看到哪组已制作完成、哪组在制作、哪组还待加载。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch5">
+          <div class="chapter-grid has-shots">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">05</span><div><p class="chapter-tag">第 五 章</p><h2>模板中心</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">模板决定字幕长什么样：标题什么颜色、正文什么底色、神名用什么颜色高亮。模板中心共 <strong>76 个模板</strong>：<strong>01–39 号是常用模板</strong>，<strong>40 号往后是在线模板</strong>，会联网自动更新、续排新号。</p>
+
+          <h3>5.1 浏览与挑选</h3>
+          <ul>
+            <li>模板按编号排成网格，每个模板一张预览卡，编号和名字写在卡片下面（比如「01 墨绿书卷」），顶部写着「使用中多少个、已停用多少个」。</li>
+            <li>右上角可以<strong>搜索模板</strong>，也可以按<strong>全部状态</strong>筛选（只看使用中／只看已停用）。</li>
+            <li>在批量制作页选模板时，只能选到「使用中」的模板；停用的不会出现在选择列表里。</li>
+          </ul>
+
+          
+
+          <h3>5.2 框选多选：一键停用／启用</h3>
+          <p>不喜欢的模板不用一个个处理：</p>
+          <ol class="steps">
+            <li>在模板网格空白处<strong>按住鼠标拖出一个框</strong>，框住的模板一起选中（也可以逐个点选、拖选连成一片）。</li>
+            <li>页面底部出现一条操作栏，写着「已选 N 个模板」，点<strong>「一键停用」</strong>把它们全部停用；选错了点「取消选择」。</li>
+            <li>停用不是删除：以后想用回来，同样框选后一键启用即可。</li>
+          </ol>
+
+          
+
+          <h3>5.3 在线模板自动更新与 NEW 角标</h3>
+          <ul>
+            <li>在线模板（40 号往后）会<strong>自动检查新模板</strong>：有新模板时弹窗提醒，点<strong>「去看看」</strong>会直接跳到最新一行，不用自己翻半天找。</li>
+            <li>新到的模板卡片上带 <strong>NEW 角标</strong>，方便你一眼认出哪些是新的；角标 <strong>3 天后自动消失</strong>，模板本身一直都在。</li>
+            <li>也可以手动点右上角<strong>「检查更新」</strong>。如果提示已是最新，就是暂时没有新模板，不用反复点。</li>
+            <li>在线模板和字体需要联网下载；下载好的模板之后离线也能用。</li>
+          </ul>
+
+          
+        
+            </div>
+            <div class="ch-shots">
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看模板中心截图">
+              <img src="assets/shot-3.jpg" width="2048" height="1280" alt="模板中心：01 到 14 号模板排成网格，每张卡有编号和名字" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 4｜模板中心</span>：01–14 号模板排成网格，每张卡片就是套上字幕后的样子，编号和名字在卡片下方，往下翻还有更多。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看模板多选截图">
+              <img src="assets/shot-4.jpg" width="2048" height="1280" alt="模板中心框选了 5 个模板，底部出现一键停用和取消选择的操作栏" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 5｜框选多选模板</span>：框选了 5 个模板（带勾选标记），底部操作栏显示「已选 5 个模板」，点「一键停用」一次处理完。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看在线模板截图">
+              <img src="assets/shot-9.jpg" width="2048" height="1280" alt="在线模板 57 到 76 号，新到的模板卡片右上角带 NEW 角标" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 6｜在线模板与 NEW 角标</span>：57–76 号是在线模板，新到的卡片右上角带 NEW 角标，3 天后角标自动消失。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch6">
+          <div class="chapter-grid has-shots">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">06</span><div><p class="chapter-tag">第 六 章</p><h2>文案管理</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">文案是字幕的文字来源。「文案管理」是一张 <strong>50 行的表格</strong>，一行一条文案，导出时按行和素材配对。文案预设会保存，关掉软件再打开还在。</p>
+
+          <h3>6.1 表格的四列</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>列</th><th>填什么</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="q">中文内容</td><td>这条文案的中文，方便你自己认；也可以作为导出文件名的来源。</td></tr>
+                <tr><td class="q">英文标题</td><td>画面上大标题那几行英文。</td></tr>
+                <tr><td class="q">英文正文</td><td>标题下面的正文字幕。</td></tr>
+                <tr><td class="q">导出文件名</td><td>成品视频的文件名。来源可以切换用中文还是英文（表格上方有选项）。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>表格上方写着共多少条、多少条可用。<strong>空行不导出</strong>：没填的文案行不会配给素材，也不会被随机选中，放心留空。</li>
+            <li>点<strong>「新增行」</strong>加一行；右上角<strong>搜索框</strong>可以按关键词找文案，文案多了不用一页页翻。</li>
+          </ul>
+
+          <h3>6.2 多行粘贴：按行自动拆</h3>
+          <p>不用一行行手打：把准备好的文案<strong>整段多行粘贴</strong>进来，软件会按行自动拆开，一行填进表格一行。标题、正文分别粘贴，50 条一会儿就填满。</p>
+
+          <h3>6.3 图钉固定：优先用这条</h3>
+          <p>每行右边有个<strong>图钉</strong>按钮。把某条文案<strong>钉住</strong>，导出配对时这条会被<strong>优先使用</strong>——想让某条重要的文案一定出现在这一批里，就钉它。不需要了再点一次取消固定。</p>
+
+          <h3>6.4 神名自动高亮</h3>
+          <p>英文标题和正文里的神名（比如 GOD、LORD、Jesus）会被软件<strong>自动识别并高亮</strong>，这是正常功能，不是标错了。高亮的规矩是：<strong>只改原本是黑色的字</strong>，已经有颜色的字不动；高亮用什么颜色<strong>按当前模板选</strong>，换模板颜色跟着换，不用你在文案里手动标。</p>
+
+          <div class="note warn">
+            <p><b>导出被拦住、指出某一行？</b>多半是那一行的<strong>导出文件名填了中文但没填完整／没填</strong>，软件会拦住并指出是哪一行。把那行的导出文件名补好，再重新导出即可（第 9 章）。</p>
+          </div>
+
+          
+        
+            </div>
+            <div class="ch-shots">
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看文案管理截图">
+              <img src="assets/shot-5.jpg" width="2048" height="1280" alt="文案管理 50 行表格：中文内容、英文标题、英文正文、导出文件名，带图钉和搜索框" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 7｜文案管理</span>：50 行表格，中文内容、英文标题、英文正文、导出文件名四列；每行右边有图钉可固定优先使用，右上角可搜索文案。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch7">
+          <div class="chapter-grid has-shots">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">07</span><div><p class="chapter-tag">第 七 章</p><h2>设置与声明</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">「设置中心」管三件事：软件版本、数据放在哪、关于软件。改了自动保存，不用点保存按钮。先提醒一句：<strong>智能音量和水印不在设置页</strong>，它们在批量制作主界面上（见 3.3）。</p>
+
+          <h3>7.1 设置中心里有什么</h3>
+          <ul>
+            <li><strong>软件版本</strong>：显示当前版本，点「检测版本更新」手动查新版；旁边会写上次检查的结果。更新的完整流程见第 10 章。</li>
+            <li><strong>用户数据位置</strong>：素材缓存、文案、设置都保存在这里（软件装在哪个盘，数据就在哪个盘）。点「打开文件夹」能直接打开这个目录，备份文案预设时来这里找。</li>
+            <li><strong>关于软件</strong>：软件名和一句话介绍，点「开源许可与声明」看下面 7.3 的声明。</li>
+          </ul>
+
+          <h3>7.2 亮暗外观与界面缩放</h3>
+          <ul>
+            <li><strong>亮／暗切换</strong>：左边栏底部有三个小图标——跟随系统、亮色、暗色。选「跟随系统」时，电脑切深色模式软件跟着切；也可以固定用亮色或暗色。</li>
+            <li><strong>界面缩放</strong>：没有缩放按钮，用键盘加鼠标：按住 <code>Ctrl</code> 再滚鼠标滚轮，界面在 <strong>75%–120%</strong> 之间放大缩小。字太小就放大，看不全就缩小。</li>
+            <li>页面底部右边会显示 <strong>CPU／GPU 占用百分比</strong>，导出时能看电脑忙不忙；只有测到占用时才显示，没显示是正常的。</li>
+          </ul>
+
+          
+
+          <h3>7.3 开源许可与声明</h3>
+          <p>本软件用到了下面这些开源组件，按各自的许可证声明如下：</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>组件</th><th>用途</th><th>许可证</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="q">FFmpeg</td><td>视频导出与转码（软件自带）</td><td>GPL</td></tr>
+                <tr><td class="q">Google Fonts</td><td>模板字幕字体</td><td>OFL（SIL Open Font License）</td></tr>
+                <tr><td class="q">Tabler Icons</td><td>界面图标</td><td>MIT</td></tr>
+              </tbody>
+            </table>
+          </div>
+        
+            </div>
+            <div class="ch-shots">
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看设置中心截图">
+              <img src="assets/shot-6.jpg" width="2048" height="1280" alt="设置中心：软件版本和检测版本更新、用户数据位置、关于软件，左下角亮暗切换" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 8｜设置中心</span>：软件版本与「检测版本更新」、用户数据位置（可打开文件夹）、关于软件；亮／暗切换在左边栏底部，改了自动保存。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch8">
+          <div class="chapter-grid">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">08</span><div><p class="chapter-tag">第 八 章</p><h2>常见问题</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">新手最常问的都在这里，先对照看看，多半不用等排查。</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>常见问题</th><th>原因与处理办法</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="q">需要登录账号吗？要先装别的软件吗？</td>
+                  <td>都不用。打开就能用，导出要用的 ffmpeg 软件自带。只有在线模板和字体需要联网下载。</td>
+                </tr>
+                <tr>
+                  <td class="q">桌面上有个 ffmpeg，启动时弹窗问用哪个</td>
+                  <td>这是软件发现你桌面上也有 ffmpeg，问你用桌面的还是软件自带的。拿不准就选软件自带的，功能一样。</td>
+                </tr>
+                <tr>
+                  <td class="q">关掉软件再打开，素材不见了</td>
+                  <td>正常。<strong>素材不保存</strong>，每次打开都是新的，重新导入即可；<strong>设置和文案预设是保存的</strong>，不用重填。</td>
+                </tr>
+                <tr>
+                  <td class="q">导入了 12 个素材，为什么只导出 12 条，文案有 50 条</td>
+                  <td>导出条数取素材数和文案数里<strong>小的那个</strong>。想多导出就多导入素材；文案不够时空行不导出、也不会随机凑数。</td>
+                </tr>
+                <tr>
+                  <td class="q">字幕里的神名变了颜色，是不是出错了</td>
+                  <td>不是，这是<strong>神名自动高亮</strong>功能：只改原本黑色的字，颜色按当前模板选。换个模板，高亮颜色跟着换（见 6.4）。</td>
+                </tr>
+                <tr>
+                  <td class="q">标题太长，字会不会溢出画面</td>
+                  <td>不会。模板文字超出时软件会<strong>自动缩小字号</strong>放进去，不用手动改文案。</td>
+                </tr>
+                <tr>
+                  <td class="q">智能音量和水印在哪设置？设置页里没找到</td>
+                  <td>它们在<strong>批量制作主界面</strong>：智能音量在预览区右上角，水印在页面中间一行（见 3.3）。</td>
+                </tr>
+                <tr>
+                  <td class="q">界面字太小／太大，怎么缩放</td>
+                  <td>按住 <code>Ctrl</code> 滚鼠标滚轮，在 75%–120% 之间缩放。没有单独的缩放控件。</td>
+                </tr>
+                <tr>
+                  <td class="q">点「检查更新」提示已是最新，是不是没查到新模板</td>
+                  <td>提示已是最新就是<strong>暂时没有新模板／新版本</strong>。有新模板时软件会自动弹窗，点「去看看」跳到最新一行，NEW 角标 3 天后消失（见 5.3）。</td>
+                </tr>
+                <tr>
+                  <td class="q">底部 CPU／GPU 百分比有时不显示</td>
+                  <td>正常。有占用数据时才显示，没测到就不显示，不影响导出。</td>
+                </tr>
+                <tr>
+                  <td class="q">Windows／Mac 第一次打开被系统拦住</td>
+                  <td>软件没做数字签名，第一次会被拦。Windows：点「更多信息」→「仍要运行」；Mac：右键点软件 →「打开」，或去「系统设置 → 隐私与安全性」点「仍要打开」（见第 1 章）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch9">
+          <div class="chapter-grid has-shots">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">09</span><div><p class="chapter-tag">第 九 章</p><h2>故障排查</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">出问题先看两个地方：页面顶部的提示，和页面最底部的<strong>日志</strong>——日志会逐组、逐条写明原因。按下面对号入座。</p>
+
+          <h3>9.1 「开始制作」点不动</h3>
+          <ul>
+            <li>最常见：<strong>某一组还没选模板</strong>，或者<strong>导出文件夹没选</strong>，或者某组还没加载（状态是「待加载」，先点「开始加载」）。</li>
+            <li>看日志：它会逐组写清哪组缺什么。把缺的补上，按钮就能点了。</li>
+            <li>不想逐组选模板时，弹窗里可以选择<strong>随机分配模板</strong>，让软件给每组随机选。</li>
+          </ul>
+
+          <h3>9.2 导出被拦住，指出某一行文案</h3>
+          <ul>
+            <li>多半是那一行的<strong>导出文件名没填</strong>（尤其是填了中文名又没填完整）。软件会拦住导出并指出行号，去文案管理把那行补好再导出。</li>
+            <li>顺便检查：空文案行不导出、不随机，如果预计导出条数比想的少，先数数文案里有多少空行。</li>
+          </ul>
+
+          <h3>9.3 导出慢、卡住、想中途停</h3>
+          <ul>
+            <li>导出时按钮和进度条会显示到第几条；点<strong>「暂停导出」</strong>可以先停，之后继续，不用从头来。</li>
+            <li>看底部右边的 CPU／GPU 百分比：占用高说明电脑在全力导出，属正常；条数越多、时长越长，导出越久。</li>
+            <li>某一组失败时看日志里那一组的原因，其他组一般不受影响；修好后只重跑失败的组。</li>
+          </ul>
+
+          <h3>9.4 模板／字体没下来、预览不对</h3>
+          <ul>
+            <li>在线模板和字体需要联网。先确认网络正常，再到模板中心点「检查更新」；提示已是最新就是没有新的。</li>
+            <li>预览里文字大小和想的不一样，多半是文案太长被自动缩小了（正常行为），或者当前模板就是这个样式，换个模板对比看看。</li>
+            <li>神名高亮颜色不对，先确认当前选的是哪个模板——高亮色按模板走（见 6.4）。</li>
+          </ul>
+
+          
+        
+            </div>
+            <div class="ch-shots">
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看大批量中心状态截图">
+              <img src="assets/shot-2.jpg" width="2048" height="1280" alt="大批量中心各组状态不同，底部日志逐行记录哪组还没加载" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 9｜看状态与日志排查</span>：哪组待加载、哪组制作中、哪组已完成，状态栏写得清清楚楚；底部日志会逐组说明还不能开始的原因。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch10">
+          <div class="chapter-grid has-shots">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">10</span><div><p class="chapter-tag">第 十 章</p><h2>更新方法</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">软件会<strong>自动检查新版本</strong>，不用你记着去官网看。也可以随时去设置中心点「检测版本更新」手动查。整个更新都在软件里完成，不用重新下载安装包覆盖。</p>
+
+          <h3>10.1 有新版本时：弹窗确认</h3>
+          <ol class="steps">
+            <li>检查到新版本，软件弹出<strong>「发现新版本」</strong>窗口，写清当前版本和最新版本，并附<strong>更新日志</strong>（这次改了什么），先看完再决定。</li>
+            <li>点<strong>「下载更新」</strong>开始下载，下载过程有进度显示；不想现在更新就点「稍后再说」，下次还会提醒。</li>
+            <li>下载完软件会再确认一次：点<strong>「立即重启」</strong>马上重启换成新版；或者选<strong>稍后</strong>，等你手头这批导出完、下次打开时再换。</li>
+          </ol>
+          <div class="note">
+            <p><b>更新不动你的数据。</b>文案预设、设置、已下载的模板都保留，重启后接着用。正在导出时建议选「稍后」，等这一批导完再重启。</p>
+          </div>
+
+          
+
+          <h3>10.2 手动检查与新模板</h3>
+          <ul>
+            <li><strong>手动查软件更新</strong>：设置中心 →「检测版本更新」。提示已是最新，就是暂时没有新版本。</li>
+            <li><strong>新模板是另一回事</strong>：模板中心会自动检查新模板，有新模板弹窗点「去看看」跳到最新一行，NEW 角标 3 天消失（见 5.3）。软件更新和模板更新互不影响，哪个先到更新哪个。</li>
+            <li>更新需要联网；网络不通时检查会失败，恢复网络后再查即可，不影响日常导出。</li>
+          </ul>
+        
+            </div>
+            <div class="ch-shots">
+            <figure class="shot">
+            <button type="button" data-zoom aria-label="放大查看更新弹窗截图">
+              <img src="assets/shot-7.jpg" width="2048" height="1280" alt="发现新版本弹窗示例：当前版本与最新版本对比，附更新说明，有稍后再说和下载更新按钮" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 10｜更新弹窗（示例）</span>：发现新版本时弹出，写清当前版本、最新版本和本次更新说明，点「下载更新」开始下载，也可以「稍后再说」。图中版本号仅为界面示例。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            </div>
+          </div>
+        </section>
+        </main>
+
+        <p class="footer-note">批量Reels 官方使用教程 · 全 10 章<br />截图为软件真实界面（示例数据），点击任意截图可放大查看。</p>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图放大查看">
+      <button class="close" id="lightboxClose" type="button" aria-label="关闭">×</button>
+      <img id="lightboxImg" alt="" hidden />
+      <p class="cap" id="lightboxCap"></p>
+    </div>
+
+    <script>
+      (function () {
+        // 点击截图放大
+        var lightbox = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lightboxImg');
+        var lbCap = document.getElementById('lightboxCap');
+        var lbClose = document.getElementById('lightboxClose');
+        function openLb(img) {
+          lbImg.hidden = false;
+          lbImg.src = img.getAttribute('src');
+          lbImg.alt = img.getAttribute('alt') || '';
+          var fig = img.closest('figure');
+          var cap = fig ? fig.querySelector('figcaption') : null;
+          lbCap.textContent = cap ? cap.textContent.replace('（点击图片放大）', '').trim() : '';
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+        function closeLb() {
+          lightbox.classList.remove('open');
+          lbImg.removeAttribute('src');
+          lbImg.hidden = true;
+          document.body.style.overflow = '';
+        }
+        var zoomBtns = document.querySelectorAll('[data-zoom]');
+        for (var i = 0; i < zoomBtns.length; i++) {
+          zoomBtns[i].addEventListener('click', function () {
+            var img = this.querySelector('img');
+            if (img) openLb(img);
+          });
+        }
+        lightbox.addEventListener('click', function (e) {
+          if (e.target !== lbImg) closeLb();
+        });
+        lbClose.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLb();
+        });
+
+        // 下载最新版：读取 GitHub 最新 Release 资产，按系统选安装包；失败回退 releases/latest 页
+        var latestBtns = document.querySelectorAll('.js-latest-download');
+        var fallbackUrl = 'https://github.com/bstbuku-ship-it/batch-reels-app/releases/latest';
+        function setLatestButtons(url) {
+          latestBtns.forEach(function (btn) { btn.setAttribute('href', url); });
+        }
+        if (window.fetch) {
+          fetch('https://api.github.com/repos/bstbuku-ship-it/batch-reels-app/releases/latest', {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          }).then(function (res) {
+            if (!res.ok) throw new Error('GitHub API ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            var assets = (data && data.assets) || [];
+            var ua = navigator.userAgent || '';
+            var isMac = /Macintosh|Mac OS X/.test(ua);
+            var isWin = /Windows/.test(ua);
+            var picked = '';
+            for (var ai = 0; ai < assets.length; ai++) {
+              var name = (assets[ai].name || '').toLowerCase();
+              var url = assets[ai].browser_download_url;
+              if (!url) continue;
+              if (isWin && name.slice(-4) === '.exe') { picked = url; break; }
+              if (isMac && (name.indexOf('mac') !== -1 || name.slice(-4) === '.dmg')) { picked = url; break; }
+            }
+            setLatestButtons(picked || (data && data.html_url) || fallbackUrl);
+          }).catch(function () {
+            setLatestButtons(fallbackUrl);
+          });
+        }
+
+        // 教程内搜索：纯前端，列结果、点击跳转并高亮
+        (function initTutorialSearch() {
+          var input = document.getElementById('tutorialSearchInput');
+          var clearBtn = document.getElementById('tutorialSearchClear');
+          var resultsBox = document.getElementById('tutorialSearchResults');
+          var emptyBox = document.getElementById('tutorialSearchEmpty');
+          if (!input || !resultsBox || !emptyBox) return;
+
+          // 建索引：按章节收集可搜索的段落 / 条目 / 表格 / 图注
+          var blocks = [];
+          document.querySelectorAll('.chapter').forEach(function (chapter) {
+            var h2 = chapter.querySelector('h2');
+            var chapterTitle = h2 ? h2.textContent.trim() : '教程';
+            var els = chapter.querySelectorAll('h2, h3, p, li, td, th, figcaption, .feat h4');
+            els.forEach(function (el) {
+              var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+              if (text.length < 2) return;
+              // 跳过图注里的「点击图片放大」干扰文字不影响搜索，保留原文即可
+              blocks.push({ el: el, chapter: chapter, chapterTitle: chapterTitle, text: text });
+            });
+          });
+
+          var currentResults = [];
+          var currentQuery = '';
+          var debounceTimer = null;
+
+          function escapeHtml(s) {
+            return s.replace(/[&<>"']/g, function (c) {
+              return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+          }
+          function escapeRegExp(s) {
+            return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          }
+          function getSentence(text, idx, qlen) {
+            var delimiters = '。！？；;.!?\n';
+            var start = 0;
+            for (var i = idx - 1; i >= 0; i--) {
+              if (delimiters.indexOf(text.charAt(i)) !== -1) { start = i + 1; break; }
+            }
+            var end = text.length;
+            for (var j = idx + qlen; j < text.length; j++) {
+              if (delimiters.indexOf(text.charAt(j)) !== -1) { end = j + 1; break; }
+            }
+            var sentence = text.slice(start, end).trim();
+            // 句子太长时截取命中词前后一段
+            if (sentence.length > 140) {
+              var rel = idx - start;
+              var s2 = Math.max(0, rel - 45);
+              var e2 = Math.min(sentence.length, rel + qlen + 65);
+              sentence = (s2 > 0 ? '…' : '') + sentence.slice(s2, e2).trim() + (e2 < sentence.length ? '…' : '');
+            }
+            return sentence;
+          }
+          function snippetHtml(sentence, query) {
+            var re = new RegExp('(' + escapeRegExp(query) + ')', 'gi');
+            return escapeHtml(sentence).replace(new RegExp('(' + escapeRegExp(escapeHtml(query)) + ')', 'gi'), '<mark>$1</mark>');
+          }
+          function clearHighlights() {
+            document.querySelectorAll('mark.tutorial-hit').forEach(function (m) {
+              var parent = m.parentNode;
+              if (!parent) return;
+              parent.replaceChild(document.createTextNode(m.textContent), m);
+              parent.normalize();
+            });
+            document.querySelectorAll('.search-target-flash').forEach(function (el) {
+              el.classList.remove('search-target-flash');
+            });
+          }
+          function highlightInElement(el, query) {
+            var re = new RegExp(escapeRegExp(query), 'gi');
+            var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+              acceptNode: function (node) {
+                if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                if (node.parentNode && (node.parentNode.tagName === 'MARK' || node.parentNode.tagName === 'SCRIPT' || node.parentNode.tagName === 'STYLE')) return NodeFilter.FILTER_REJECT;
+                re.lastIndex = 0;
+                return re.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+              }
+            });
+            var nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach(function (node) {
+              var text = node.nodeValue;
+              var frag = document.createDocumentFragment();
+              var last = 0;
+              var m;
+              re.lastIndex = 0;
+              while ((m = re.exec(text)) !== null) {
+                if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+                var mark = document.createElement('mark');
+                mark.className = 'tutorial-hit';
+                mark.textContent = m[0];
+                frag.appendChild(mark);
+                last = m.index + m[0].length;
+                if (m[0].length === 0) re.lastIndex++;
+              }
+              if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+              node.parentNode.replaceChild(frag, node);
+            });
+          }
+          function jumpToResult(result) {
+            clearHighlights();
+            highlightInElement(result.el, currentQuery);
+            result.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            result.el.classList.remove('search-target-flash');
+            // 触发重启动画
+            void result.el.offsetWidth;
+            result.el.classList.add('search-target-flash');
+            window.setTimeout(function () { result.el.classList.remove('search-target-flash'); }, 2000);
+          }
+          function clearSearch(focusInput) {
+            input.value = '';
+            currentQuery = '';
+            currentResults = [];
+            resultsBox.hidden = true;
+            resultsBox.innerHTML = '';
+            emptyBox.hidden = true;
+            if (clearBtn) clearBtn.classList.remove('visible');
+            clearHighlights();
+            if (focusInput) input.focus();
+          }
+          function doSearch() {
+            var q = input.value.trim();
+            currentQuery = q;
+            clearHighlights();
+            if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+            if (!q) {
+              currentResults = [];
+              resultsBox.hidden = true;
+              resultsBox.innerHTML = '';
+              emptyBox.hidden = true;
+              return;
+            }
+            var qLower = q.toLowerCase();
+            var found = [];
+            blocks.forEach(function (b) {
+              var idx = b.text.toLowerCase().indexOf(qLower);
+              if (idx === -1) return;
+              found.push({
+                el: b.el,
+                chapter: b.chapter,
+                chapterTitle: b.chapterTitle,
+                sentence: getSentence(b.text, idx, q.length)
+              });
+            });
+            currentResults = found.slice(0, 30);
+            if (!found.length) {
+              resultsBox.hidden = true;
+              resultsBox.innerHTML = '';
+              emptyBox.hidden = false;
+              return;
+            }
+            emptyBox.hidden = true;
+            var html = '<div class="search-results-head"><span>找到 <b>' + found.length + '</b> 处' + (found.length > 30 ? '，显示前 30 处' : '') + '</span><span>回车跳到第一个结果 · Esc 清空</span></div>';
+            currentResults.forEach(function (r, i) {
+              html += '<button type="button" class="search-result-item" data-result-index="' + i + '">'
+                + '<span class="search-result-chapter">' + escapeHtml(r.chapterTitle) + '</span>'
+                + '<span class="search-result-text">' + snippetHtml(r.sentence, q) + '</span>'
+                + '</button>';
+            });
+            resultsBox.innerHTML = html;
+            resultsBox.hidden = false;
+            resultsBox.querySelectorAll('.search-result-item').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var idx = parseInt(this.getAttribute('data-result-index'), 10);
+                if (currentResults[idx]) jumpToResult(currentResults[idx]);
+              });
+            });
+          }
+
+          input.addEventListener('input', function () {
+            if (debounceTimer) window.clearTimeout(debounceTimer);
+            debounceTimer = window.setTimeout(doSearch, 120);
+          });
+          input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (currentQuery !== input.value.trim()) doSearch();
+              if (currentResults.length) { jumpToResult(currentResults[0]); closeNav(); }
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              clearSearch(false);
+              input.blur();
+            }
+          });
+          if (clearBtn) clearBtn.addEventListener('click', function () { clearSearch(true); });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && document.activeElement !== input && input.value) {
+              clearSearch(false);
+            }
+          });
+        })();
+
+        // 目录滚动跟随高亮 + 顶栏当前章节同步
+        var links = document.querySelectorAll('#tocNav a');
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var crumbCurrent = document.getElementById('crumbCurrent');
+        function setCurrentChapter(id) {
+          links.forEach(function (a) { a.classList.toggle('active', a === map[id]); });
+          if (crumbCurrent && map[id]) {
+            var no = map[id].querySelector('.no');
+            var label = map[id].textContent.replace(/^\s*\d+\s*/, '').trim();
+            crumbCurrent.textContent = (no ? no.textContent.trim() + ' · ' : '') + label;
+          }
+        }
+        setCurrentChapter('ch1');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) setCurrentChapter(en.target.id);
+            });
+          }, { rootMargin: '-12% 0px -70% 0px' });
+          document.querySelectorAll('.chapter').forEach(function (s) { io.observe(s); });
+        }
+        // 滚到页底时最后一章进不了观察区，手动点亮
+        window.addEventListener('scroll', function () {
+          var doc = document.documentElement;
+          if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+            setCurrentChapter('ch10');
+          }
+        }, { passive: true });
+
+        // 手机端：目录展开 / 收起
+        var sidebar = document.getElementById('sidebar');
+        var menuBtn = document.getElementById('menuBtn');
+        function closeNav() {
+          if (sidebar) sidebar.classList.remove('open');
+          if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (menuBtn && sidebar) {
+          menuBtn.addEventListener('click', function () {
+            var open = sidebar.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+        links.forEach(function (a) { a.addEventListener('click', closeNav); });
+        document.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('.search-result-item')) closeNav();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeNav();
+        });      })();
+        </script>
+  </body>
+</html>
