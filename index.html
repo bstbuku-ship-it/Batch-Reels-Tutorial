@@ -398,7 +398,7 @@
         <span class="crumb"><span class="crumb-root">教程目录 ／ </span><b id="crumbCurrent">01 · 安装</b></span>
         <span class="sp"></span>
         <a class="btn-download btn-outline" href="assets/batch-reels-tutorial.pdf" download="批量Reels教程.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span>下载 PDF</span></a>
-        <a class="btn-download btn-primary js-latest-download" href="https://github.com/bstbuku-ship-it/batch-reels-app/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span class="js-latest-label">下载最新版</span></a>
+        <a class="btn-download btn-primary" href="https://github.com/bstbuku-ship-it/batch-reels-app/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span>下载最新版</span></a>
       </div>
 
       <div class="layout">
@@ -423,10 +423,10 @@
           <p class="lead">批量Reels 是装在电脑上的软件，有 Windows 版和 Mac 版。不用登录账号，也不用先装别的软件——导出视频要用的 ffmpeg 已经自带在软件里了。只有在线模板和字体需要联网下载，第一次打开时保持联网即可。</p>
 
           <div class="chapter-actions">
-            <p><b>还没下载软件？</b>点右边按钮下载最新版，按你的电脑选对应的安装包：Windows 选 exe 安装包，Mac 按芯片选（见下面说明）。</p>
-            <a class="btn-download btn-primary js-latest-download" href="https://github.com/bstbuku-ship-it/batch-reels-app/releases/latest" target="_blank" rel="noopener">
+            <p><b>还没下载软件？</b>点右边按钮会打开发布页，在发布页按你的电脑选对应的安装包下载：Windows 选 exe 安装包，Mac 按芯片选（见下面说明）。</p>
+            <a class="btn-download btn-primary" href="https://github.com/bstbuku-ship-it/batch-reels-app/releases/latest" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-              <span class="js-latest-label">下载最新版</span>
+              <span>下载最新版</span>
             </a>
           </div>
 
@@ -951,37 +951,6 @@
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLb();
         });
-
-        // 下载最新版：读取 GitHub 最新 Release 资产，按系统选安装包；失败回退 releases/latest 页
-        var latestBtns = document.querySelectorAll('.js-latest-download');
-        var fallbackUrl = 'https://github.com/bstbuku-ship-it/batch-reels-app/releases/latest';
-        function setLatestButtons(url) {
-          latestBtns.forEach(function (btn) { btn.setAttribute('href', url); });
-        }
-        if (window.fetch) {
-          fetch('https://api.github.com/repos/bstbuku-ship-it/batch-reels-app/releases/latest', {
-            headers: { 'Accept': 'application/vnd.github+json' }
-          }).then(function (res) {
-            if (!res.ok) throw new Error('GitHub API ' + res.status);
-            return res.json();
-          }).then(function (data) {
-            var assets = (data && data.assets) || [];
-            var ua = navigator.userAgent || '';
-            var isMac = /Macintosh|Mac OS X/.test(ua);
-            var isWin = /Windows/.test(ua);
-            var picked = '';
-            for (var ai = 0; ai < assets.length; ai++) {
-              var name = (assets[ai].name || '').toLowerCase();
-              var url = assets[ai].browser_download_url;
-              if (!url) continue;
-              if (isWin && name.slice(-4) === '.exe') { picked = url; break; }
-              if (isMac && (name.indexOf('mac') !== -1 || name.slice(-4) === '.dmg')) { picked = url; break; }
-            }
-            setLatestButtons(picked || (data && data.html_url) || fallbackUrl);
-          }).catch(function () {
-            setLatestButtons(fallbackUrl);
-          });
-        }
 
         // 教程内搜索：纯前端，列结果、点击跳转并高亮
         (function initTutorialSearch() {
