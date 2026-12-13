@@ -204,6 +204,7 @@
       }
       .chapter h3::before{content:"";width:4px;height:19px;border-radius:2px;background:var(--accent);flex:0 0 auto}
       .chapter p{margin:8px 0;line-height:1.9}
+      figure.shot-pending img{aspect-ratio:16/10;object-fit:cover;background:var(--surface-soft)}
       .chapter ul,.chapter ol{margin:8px 0;padding-left:1.35em}
       .chapter li{margin:5px 0;line-height:1.85}
       .chapter li::marker{color:var(--accent-strong);font-weight:700}
@@ -372,6 +373,9 @@
           <p class="search-empty" id="tutorialSearchEmpty" hidden>没找到，换个词试试</p>
         </div>
         <nav id="tocNav" aria-label="教程目录">
+          <div class="toc-group"><h3>新版速览</h3>
+            <a href="#new108"><span class="no">★</span>v1.0.8 新增功能</a>
+          </div>
           <div class="toc-group"><h3>开始使用</h3>
             <a href="#ch1"><span class="no">01</span>安装</a>
             <a href="#ch2"><span class="no">02</span>快速上手五分钟</a>
@@ -391,13 +395,13 @@
             <a href="#ch12"><span class="no">12</span>更新方法</a>
           </div>
         </nav>
-        <div class="side-foot">共 12 章 · 27 张真实界面截图<br />运行环境：Windows／Mac</div>
+        <div class="side-foot">新版板块 ＋ 共 12 章<br />35 张真实界面截图（图 28–35 为新功能）<br />运行环境：Windows／Mac</div>
       </div>
     </aside>
 
     <div class="wrap">
       <div class="topbar">
-        <span class="crumb"><span class="crumb-root">教程目录 ／ </span><b id="crumbCurrent">01 · 安装</b></span>
+        <span class="crumb"><span class="crumb-root">教程目录 ／ </span><b id="crumbCurrent">★ · v1.0.8 新增功能</b></span>
         <span class="sp"></span>
         <a class="btn-download btn-outline" href="assets/batch-reels-tutorial.pdf" download="批量Reels教程.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span>下载 PDF</span></a>
         <a class="btn-download btn-primary" href="https://github.com/bstbuku-ship-it/batch-reels-app/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span>下载最新版</span></a>
@@ -407,20 +411,136 @@
         <header class="hero">
           <p class="hero-eyebrow">使 用 教 程</p>
           <h1 class="hero-title">批量Reels</h1>
-          <p class="hero-sub"><b>批量制作竖屏 Reels：素材配文案字幕，一键批量导出。</b>把一堆素材、50 条文案和现成模板配好，一次导出一整批成品视频，不用一条条手动剪。本教程对应 <b>v1.0.7</b>，含模板编辑器、素材商店、模板导入和网盘链接导入。</p>
+          <p class="hero-sub"><b>批量制作竖屏 Reels：素材配文案字幕，一键批量导出。</b>把一堆素材、50 条文案和现成模板配好，一次导出一整批成品视频，不用一条条手动剪。本教程对应 <b>v1.0.8</b>，最前面是「v1.0.8 新增功能」板块，后面原 12 章编号不变，含多链接网盘导入、边下边做、Canva 模板导入、临时调模板和 1961 种字体。</p>
           <p class="hero-sub">给做竖屏短视频／Reels 的人用，尤其适合批量发信仰类图文口播帖：软件自动一条条配对、套字幕样式。截图可点击放大。</p>
           <div class="feat-grid">
             <div class="feat"><h4><span class="tag">核心</span>批量制作</h4><p>导入多条素材、配文案、选一个模板，一键批量导出，中途可暂停。</p></div>
             <div class="feat"><h4><span class="tag">核心</span>大批量中心</h4><p>素材很多时按组分开，每组单独选模板和导出条数，几组一起排队导出。</p></div>
-            <div class="feat"><h4><span class="tag">新版</span>模板编辑器</h4><p>官方模板只读，点「创建副本」改自己的；悬浮工具条、预设库、428 种字体。</p></div>
-            <div class="feat"><h4><span class="tag">新版</span>素材商店与导入</h4><p>AI 生成元素点一下加进模板；模板包拖放、分享码、AI 设计代码同一入口导入。</p></div>
-            <div class="feat"><h4><span class="tag">网盘</span>网盘导入</h4><p>粘贴 Google Drive 公开文件夹链接导入素材，大批量中心还能边下边做。</p></div>
-            <div class="feat"><h4><span class="tag">样式</span>模板中心</h4><p>共 76 个字幕模板，框选多选、一键停用，新模板自动提醒。</p></div>
+            <div class="feat"><h4><span class="tag">v1.0.8</span>临时调模板</h4><p>批量制作预览旁打开抽屉实时调字幕，可撤销、看原样，只影响本次或保存到我的模板。</p></div>
+            <div class="feat"><h4><span class="tag">v1.0.8</span>Canva 模板导入</h4><p>模板包、Canva 的 PDF 与 SVG 都能批量拖入；同名 PDF＋SVG 自动合并成一个模板。</p></div>
+            <div class="feat"><h4><span class="tag">网盘</span>网盘导入</h4><p>多条 Drive 链接一次导入、往下追加，已缓存的直接展示；边下边做可提前预览。</p></div>
+            <div class="feat"><h4><span class="tag">样式</span>模板中心</h4><p>只分「官方／我的」，共 76 个字幕模板；框选多选、一键停用，1961 种字体真样式预览。</p></div>
             <div class="feat"><h4><span class="tag">文字</span>文案管理</h4><p>50 行文案表格，图钉固定优先使用；制作前勾选要用哪几条文案。</p></div>
           </div>
         </header>
 
         <main>
+        <section class="chapter" id="new108">
+          <div class="chapter-grid has-shots">
+            <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">★</span><div><p class="chapter-tag">新 版 板 块</p><h2>v1.0.8 新增功能</h2></div></div>
+          <div class="ch-line" aria-hidden="true"></div>
+          <p class="lead">这一板块单独拎在最前面，<strong>只讲 v1.0.8 的新增功能，不讲修复</strong>。老用户先看这里就够了；新用户看完请回到第一章按顺序学。后面原 <strong>12 章的编号和顺序不变</strong>，每项新功能的细节也已经同步写进对应章节，板块里都标了去哪一章看。图 28–35 是新功能的真实界面截图。</p>
+
+          <h3>新功能 1 · 网盘多链接导入：可追加，已缓存直接展示</h3>
+          <ul>
+            <li>大批量中心网盘导入现在可以<strong>一次粘贴多条链接一起导入</strong>，也可以<strong>一条一条往下追加</strong>，已导入的组不会被替换掉。</li>
+            <li>同一组素材<strong>重复粘贴只显示一次</strong>，不会出现两份一样的组。</li>
+            <li>之前下载过、<strong>缓存还在的直接展示并备注「已缓存」</strong>，可以马上重新制作，不用再下载一遍。</li>
+            <li>完整导入步骤见 5.2。</li>
+          </ul>
+
+          <h3>新功能 2 · 边下边做提前预览，开始要自己点</h3>
+          <ul>
+            <li>还没下到视频时，先用<strong>黑背景预览模板样式</strong>；第一条下载好，马上变成<strong>素材加模板的真实预览</strong>。</li>
+            <li>「上一条／下一条」有几条支持几条，<strong>只有一条时点不了</strong>，这是正常的。</li>
+            <li><strong>必须自己点开始</strong>：模板和文案选好也不会自动制作，下载照常继续，点<strong>「开始边下边做」</strong>才开始；没选齐时按钮是灰的，并提示先选模板和文案。</li>
+            <li>边下边做的完整规则见 5.3。</li>
+          </ul>
+
+          <h3>新功能 3 · Canva 模板导入：同名 PDF＋SVG 自动合并</h3>
+          <ul>
+            <li>「导入模板」里可以<strong>批量拖入模板包，以及 Canva 导出的 PDF、SVG</strong>。</li>
+            <li><strong>同名的 PDF 和 SVG 一起拖入，会自动合并成一个模板</strong>：留白和间距按 SVG 实测，字号和颜色按 PDF。</li>
+            <li>导入的模板进「我的」，重名自动加序号，不覆盖官方和在线模板。入口和其它导入方式见 7.5。</li>
+          </ul>
+
+          <h3>新功能 4 · 临时调模板抽屉：撤销、看原样、保存</h3>
+          <ul>
+            <li>批量制作时点预览旁的<strong>「临时调模板」</strong>，打开一个<strong>不挡预览的抽屉</strong>：标题、正文的字体、颜色、字号、行距、对齐和两侧间距都能<strong>实时调整</strong>。</li>
+            <li>标题和正文的<strong>底色分开调</strong>；整屏蒙版是单独开关，<strong>默认不加</strong>，需要时再打开调浓度。</li>
+            <li>调错了可以<strong>撤销、还原</strong>，也可以<strong>按住「看原样」</strong>和调整前对比。</li>
+            <li>调整<strong>只影响本次批量</strong>，也可以<strong>保存到我的模板</strong>；不改原模板。切换素材、翻上一条下一条，调整都保留。细则见 3.6。</li>
+          </ul>
+
+          <h3>新功能 5 · 1961 种字体，预览直接是真样式</h3>
+          <ul>
+            <li>字体扩到 <strong>1961 种开源字体</strong>，含<strong>中文美术字和韩文字体</strong>。</li>
+            <li><strong>第一次打开软件</strong>时，会跟官方模板、在线素材一起在右上角检测，顺带把 <strong>1961 种字体预览小包</strong>下载好；之后打开选字体列表，<strong>直接显示每种字体的真样式</strong>，不用悬停等加载。</li>
+            <li>完整字体仍是<strong>选中后才按需下载</strong>，下载后缓存在本机。选字体的方法见 7.3。</li>
+          </ul>
+
+          <h3>新功能 6 · 更新通道：默认同时检测正式版和测试版</h3>
+          <ul>
+            <li>更新通道<strong>默认同时检测正式版和测试版</strong>，不用自己先去设置。</li>
+            <li>想改的话，在<strong>设置中心下拉</strong>里改成只检测正式版、或只检测测试版；改过之后按你的选择保留。</li>
+            <li>打开软件会自动检测，发现新版本在<strong>右上角弹窗显示更新日志</strong>；检测到的是测试版时，会<strong>先问你要不要尝试</strong>。见 9.1 和第 12 章。</li>
+          </ul>
+
+          <h3>新功能 7 · 编辑器拖入素材临时预览</h3>
+          <ul>
+            <li>编辑模板时，可以<strong>拖入一个素材临时预览</strong>，直接看模板套在真实素材上的效果，不用先导出一条试。</li>
+            <li>这只是预览，方便判断字幕压在画面上合不合适；编辑器其它操作见 7.2。</li>
+          </ul>
+
+          <h3>新功能 8 · 颜色框带吸色圆圈</h3>
+          <ul>
+            <li>全软件自定义颜色统一换成<strong>小圆角颜色框，带吸色圆圈</strong>。</li>
+            <li>吸色时能<strong>放大看像素和色号</strong>，取哪一点的颜色看得清清楚楚。见 7.2。</li>
+          </ul>
+            </div>
+            <div class="ch-shots">
+            <figure class="shot shot-pending">
+            <button type="button" data-zoom aria-label="放大查看多链接导入追加截图">
+              <img src="assets/shot-28.jpg" width="2048" height="1280" alt="v1.0.8 真实界面：大批量中心多条网盘链接导入并追加后，多组素材并列，其中一组备注已缓存" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 28｜多链接导入追加（v1.0.8 真实界面）</span>：图里是大批量中心粘贴多条链接、追加导入后的样子，多组素材并列，之前下载过的组带「已缓存」备注。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            <figure class="shot shot-pending">
+            <button type="button" data-zoom aria-label="放大查看边下边做提前预览截图">
+              <img src="assets/shot-29.jpg" width="2048" height="1280" alt="v1.0.8 真实界面：边下边做还没下完时提前预览模板，第一条下好后素材加模板预览，开始边下边做按钮" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 29｜边下边做提前预览（v1.0.8 真实界面）</span>：图里是下载还没完成时的提前预览（黑背景看模板或第一条素材加模板），并带「开始边下边做」按钮；没选齐时按钮为灰色。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            <figure class="shot shot-pending">
+            <button type="button" data-zoom aria-label="放大查看 Canva 模板导入截图">
+              <img src="assets/shot-30.jpg" width="2048" height="1280" alt="v1.0.8 真实界面：导入模板拖入 Canva 同名 PDF 和 SVG，自动合并成一个模板" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 30｜Canva PDF＋SVG 合并导入（v1.0.8 真实界面）</span>：图里是导入模板窗口拖入同名 PDF 与 SVG 的样子，或合并后在「我的」里生成的一个模板。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            <figure class="shot shot-pending">
+            <button type="button" data-zoom aria-label="放大查看临时调模板抽屉截图">
+              <img src="assets/shot-31.jpg" width="2048" height="1280" alt="v1.0.8 真实界面：批量制作预览旁临时调模板抽屉打开，不挡预览，可见撤销看原样保存" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 31｜临时调模板抽屉（v1.0.8 真实界面）</span>：图里是抽屉打开且不挡预览的样子，标题正文字体颜色字号等调整项、撤销／看原样／保存到我的模板都要看得见。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            <figure class="shot shot-pending">
+            <button type="button" data-zoom aria-label="放大查看 1961 种字体列表截图">
+              <img src="assets/shot-32.jpg" width="2048" height="1280" alt="v1.0.8 真实界面：选字体列表 1961 种，每种直接显示真样式，含中文美术字" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 32｜1961 种字体真样式（v1.0.8 真实界面）</span>：图里是选字体列表直接显示真样式的样子，底部或标题能看到 1961 种，最好带中文美术字。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            <figure class="shot shot-pending">
+            <button type="button" data-zoom aria-label="放大查看更新通道设置截图">
+              <img src="assets/shot-33.jpg" width="2048" height="1280" alt="v1.0.8 真实界面：设置中心更新通道下拉，默认同时检测正式版和测试版" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 33｜更新通道（v1.0.8 真实界面）</span>：图里是设置中心更新通道下拉展开的样子：同时检测正式版和测试版（默认）、只检测正式版、只检测测试版。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            <figure class="shot shot-pending">
+            <button type="button" data-zoom aria-label="放大查看编辑器拖素材预览截图">
+              <img src="assets/shot-34.jpg" width="2048" height="1280" alt="v1.0.8 真实界面：模板编辑器拖入一个素材临时预览，字幕套在真实素材上" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 34｜编辑器拖素材预览（v1.0.8 真实界面）</span>：图里是编辑器里拖入素材后的临时预览，字幕套在真实素材画面上。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            <figure class="shot shot-pending">
+            <button type="button" data-zoom aria-label="放大查看颜色框吸色圆圈截图">
+              <img src="assets/shot-35.jpg" width="2048" height="1280" alt="v1.0.8 真实界面：小圆角颜色框带吸色圆圈，吸色时放大看像素和色号" loading="lazy" />
+            </button>
+            <figcaption><span class="fno">图 35｜颜色框吸色圆圈（v1.0.8 真实界面）</span>：图里是颜色框和吸色圆圈，吸色时放大像素、显示色号的样子。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+          </figure>
+            </div>
+          </div>
+        </section>
+
         <section class="chapter" id="ch1">
           <div class="chapter-grid">
             <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">01</span><div><p class="chapter-tag">第 一 章</p><h2>安装</h2></div></div>
@@ -463,7 +583,7 @@
             <li><strong>自带 ffmpeg</strong>：不用自己另外安装。如果你的桌面上正好放着一个 ffmpeg，软件启动时会弹窗问你用哪一个，按你的习惯选；拿不准就选软件自带的。</li>
             <li><strong>不用登录</strong>：打开就能用，没有账号、没有激活码。</li>
             <li><strong>需要联网的地方</strong>：在线模板和字体要联网下载；网盘导入要联网下载素材。模板都下好、素材在本机时，日常批量导出不依赖网络。</li>
-            <li><strong>版本与教程入口</strong>：左下角版本胶囊写着当前版本（v1.0.7，点一下检测更新）。左边栏设置中心下面有「使用教程」，设置中心「关于软件」里也有「使用教程／打开教程」，点后确认一下就会在浏览器新窗口打开本教程。</li>
+            <li><strong>版本与教程入口</strong>：左下角版本胶囊写着当前版本（v1.0.8，点一下检测更新）。左边栏设置中心下面有「使用教程」，设置中心「关于软件」里也有「使用教程／打开教程」，点后确认一下就会在浏览器新窗口打开本教程。</li>
           </ul>
         
             </div>
@@ -484,7 +604,7 @@
             <li>点<strong>「批量导出成品Reels」</strong>，选好存放位置，软件开始一条条导出，按钮上显示进度。成品是竖屏 1080×1920，导出完去你选的文件夹里看。<strong>素材、文案、模板没选齐时导出按钮是灰的点不动</strong>，选齐了自动变亮；按钮发灰就回头看缺哪一样。</li>
           </ol>
           <div class="note">
-            <p><b>导出几条由谁决定？</b>由文案区的<strong>导出条数</strong>决定（导入素材后按素材数自动填好，你也可以改），可以比素材数、文案数还大，不够的会自动重复补足。页面顶部「预计导出」卡片不看导出条数，不要拿它当条数依据（见 3.2）。</p>
+            <p><b>导出几条由谁决定？</b>由文案区的<strong>导出条数</strong>决定（导入素材后按素材数自动填好，你也可以改），在批量制作页可以比素材数、文案数还大，不够的会自动重复补足（大批量中心每组最多不超过文案总数，见 4.2）。页面顶部「预计导出」卡片不看导出条数，不要拿它当条数依据（见 3.2）。</p>
           </div>
 
           
@@ -493,9 +613,9 @@
             <div class="ch-shots">
             <figure class="shot">
             <button type="button" data-zoom aria-label="放大查看批量制作主界面截图">
-              <img src="assets/shot-1.jpg" width="2048" height="1280" alt="批量制作主界面：从 Drive 导入按钮、已选 12 条文案、顺序配对、导出 12 条，左边栏有使用教程入口，左下角 v1.0.7" />
+              <img src="assets/shot-1.jpg" width="2048" height="1280" alt="批量制作主界面：从 Drive 导入按钮、已选 12 条文案、顺序配对、导出 12 条，左边栏有使用教程入口，左下角 v1.0.8 版本胶囊" />
             </button>
-            <figcaption><span class="fno">图 1｜批量制作主界面（v1.0.7）</span>：顶部有「批量导入素材」和「从 Drive 导入」；文案区已选 12 条文案、顺序配对、导出 12 条；左边栏设置中心下面是「使用教程」，左下角版本胶囊是 v1.0.7。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+            <figcaption><span class="fno">图 1｜批量制作主界面（v1.0.8）</span>：顶部有「批量导入素材」和「从 Drive 导入」；文案区已选 12 条文案、顺序配对、导出 12 条；左边栏设置中心下面是「使用教程」，左下角版本胶囊显示 v1.0.8，预览旁有「临时调模板」按钮。<span class="zoom-hint">（点击图片放大）</span></figcaption>
           </figure>
             </div>
           </div>
@@ -552,6 +672,14 @@
             <li>成品规格固定竖屏 <strong>1080×1920、恒定 30 帧、保留原声</strong>，不用你设置。成品文件名按文案管理里的导出名来（第 8 章）。</li>
           </ol>
 
+          <h3>3.6 临时调模板（v1.0.8 新增）</h3>
+          <ul>
+            <li>点预览旁的<strong>「临时调模板」</strong>打开抽屉，抽屉<strong>不挡预览</strong>：标题、正文的字体、颜色、字号、行距、对齐和两侧间距都能实时调整，预览立刻跟着变。</li>
+            <li>标题和正文的<strong>底色分开调</strong>；整屏蒙版是独立开关，<strong>默认不加</strong>，打开后可调浓度。</li>
+            <li>可以<strong>撤销、还原</strong>，也可以<strong>按住「看原样」</strong>对比调整前；切换素材、翻上一条下一条，调整都保留。</li>
+            <li>调整<strong>只影响本次批量</strong>，不改原模板；调到满意也可以<strong>保存到我的模板</strong>，以后直接用。未保存就关闭时，会让你选保存到本次批量还是不保存。</li>
+          </ul>
+
           
         
             </div>
@@ -582,11 +710,11 @@
           <p>点顶部<strong>「＋ 添加素材 ▾」</strong>，下拉里两项，当前是哪种就在哪项打 ✓：</p>
           <ul>
             <li><strong>本地文件夹</strong>：弹窗选主文件夹，<strong>子文件夹自动成组</strong>。素材在本机硬盘上时用这个。</li>
-            <li><strong>网盘链接</strong>：粘贴 Drive 公开文件夹链接，读整个文件夹树、子文件夹自动成组，还能边下边做（第 5 章）。</li>
+            <li><strong>网盘链接</strong>：粘贴 Drive 公开文件夹链接，读整个文件夹树、子文件夹自动成组，还能边下边做（第 5 章）。v1.0.8 起可<strong>一次粘贴多条链接、往下追加</strong>，已导入的不替换；缓存还在的组直接展示并备注「已缓存」。</li>
             <li><strong>只能选一种，不能混搭。</strong>已有本地组时点「网盘链接」，会弹确认「本地和网盘只能选一种。切换会清空现在的本地素材组，确定吗？」反过来也一样。取消则什么都不变；确认只是清掉组列表，不删硬盘上的素材文件，网盘已下载的缓存也还在。</li>
             <li>正在制作时不能添加素材；Drive 正在下载时，要先取消下载才能切换到本地。</li>
             <li><strong>导出目录</strong>：页面顶部先选好成品放哪，点「更改」换位置。没选导出文件夹是开始不了的常见原因（第 11 章）。</li>
-            <li>顶部指标卡汇总组数、素材总数、预计导出（各组导出条数之和）、已完成组数；下载期间第四格会变成「已就绪组 N／下完自动制作」。</li>
+            <li>顶部指标卡汇总组数、素材总数、预计导出（各组导出条数之和）、已完成组数；下载期间第四格会显示已就绪组数；边下边做要<strong>自己点「开始边下边做」</strong>才制作（见 5.3）。</li>
           </ul>
           <p>注意：二选一只管大批量中心。批量制作页的「批量导入素材」和「从 Drive 导入」是两个并列按钮，没有这个限制。</p>
 
@@ -594,7 +722,7 @@
           <p>表格里一行是一组：组名、素材来源、<strong>「素材 → 导出」</strong>（左边素材数、右边导出条数）、<strong>模板</strong>（带随机按钮）、<strong>文案配对</strong>、<strong>导出时长</strong>、<strong>状态</strong>、删组。</p>
           <ul>
             <li><strong>模板</strong>：每组可以选不一样的模板，比如第 1 组用 01 号、第 2 组用 41 号。表格表头「模板」旁边有<strong>「随机」按钮</strong>，点一下就从下面勾选的模板里给每组各随机选一个（已制作完成的组不改）；勾选哪些模板参与随机，在顶部「选择文案与模板」弹窗的模板页里选。</li>
-            <li><strong>导出条数（每组单独填）</strong>：在「素材 → 导出」右边的输入框填，<strong>默认自动填成这一组的素材数</strong>（12 个素材默认导出 12 条），可改 0–500。改大超过素材数／文案数会自动重复补足（预览配对里标「重复素材／重复文案」），重复文案的成品文件名自动加 (2)、(3) 不覆盖。填 0 输入框变红，开始时会被拦；清空输入框恢复默认跟素材数。</li>
+            <li><strong>导出条数（每组单独填）</strong>：在「素材 → 导出」右边的输入框填，<strong>默认自动填成这一组的素材数</strong>（12 个素材默认导出 12 条），可改 0–500。超过素材数时素材会重复补足（预览配对里标「重复素材」）；但<strong>每组导出条数最多不超过文案总数</strong>——素材比文案多时，自动按文案总数导出，不会靠重复文案硬凑。填 0 输入框变红，开始时会被拦；清空输入框恢复默认跟素材数。</li>
             <li><strong>配对</strong>：<strong>默认「顺序」</strong>，按文案顺序配；也可以让这一组随机配文案。每组从第 1 条文案重新用。</li>
             <li><strong>状态</strong>：每组现在到哪一步写得很清楚——「待加载」「加载完成」「制作中」「制作完成」；网盘组下载前是「待下载」，下完可先做的组带绿色「可先做」徽标。没加载的组要先加载，加载完才能开始制作。</li>
             <li><strong>「选择文案与模板」</strong>：顶部按钮，打开一个<strong>两个页签的弹窗</strong>——「文案」页勾这一批要用哪几条文案（至少选 1 条），「模板」页勾哪些模板参与随机。两个页签来回切，已选数量不丢失，底部写清「已选文案 N 条 · 模板 M 个」。文案页：点一行勾选／取消，<strong>Shift 连选、按住拖动划选</strong>都可以；模板页分「官方／我的」两组卡片，点卡片选中参与随机，再点取消，<strong>Shift 连选、长按拖动框选、Ctrl+A 全选</strong>都可以，模板一个都不选等于全部参与随机。底部「全选／清空」只作用于当前页签。选好点「确定」，每组按勾选的文案和模板配对。文案本身在第 8 章管理。</li>
@@ -604,7 +732,7 @@
           <h3>4.3 开始批量制作</h3>
           <ol class="steps">
             <li>确认每组都加载完成、都选了模板和导出条数，文案选好了，导出目录也选好了。</li>
-            <li>点顶部主按钮开始制作，几组按顺序一条条导出，主按钮上看总进度，每组状态实时更新。网盘组是边下边做：下完一组自动制作一组（见 5.3）。</li>
+            <li>点顶部主按钮开始制作，几组按顺序一条条导出，主按钮上看总进度，每组状态实时更新。网盘组是边下边做：<strong>自己点「开始边下边做」后</strong>，下完一组制作一组；没点开始前只下载、不制作（见 5.3）。</li>
             <li>中途可以暂停、继续。某组出问题，日志里会逐组写明原因；有失败时主按钮会显示「完成 X 条 · 失败 Y 条，重试」。</li>
           </ol>
           <div class="note warn">
@@ -622,7 +750,7 @@
             <button type="button" data-zoom aria-label="放大查看大批量中心截图">
               <img src="assets/shot-2.jpg" width="2048" height="1280" alt="大批量中心：添加素材按钮、选择文案与模板按钮、表头模板旁随机按钮、素材到导出列有一组 10 个素材导出 15 条，预计导出 45 条" loading="lazy" />
             </button>
-            <figcaption><span class="fno">图 4｜大批量中心（v1.0.7）</span>：顶部是「＋ 添加素材 ▾」和「选择文案与模板」，表头「模板」旁有「随机」按钮；「素材 → 导出」列每组导出条数默认跟素材数，图里有一组 10 个素材导出 15 条（重复补足），预计导出共 45 条。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+            <figcaption><span class="fno">图 4｜大批量中心（截图为上一版界面）</span>：顶部是「＋ 添加素材 ▾」和「选择文案与模板」，表头「模板」旁有「随机」按钮；「素材 → 导出」列每组导出条数默认跟素材数，图里有一组 10 个素材导出 15 条（重复补足），预计导出共 45 条。v1.0.8 起每组导出条数最多不超过文案总数（见 4.2）。<span class="zoom-hint">（点击图片放大）</span></figcaption>
           </figure>
             <figure class="shot">
             <button type="button" data-zoom aria-label="放大查看添加素材二选一截图">
@@ -657,7 +785,7 @@
           <div class="chapter-grid has-shots">
             <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">05</span><div><p class="chapter-tag">第 五 章</p><h2>网盘导入</h2></div></div>
           <div class="ch-line" aria-hidden="true"></div>
-          <p class="lead">素材在 Google Drive 里时，不用先手动下载：粘贴<strong>公开文件夹链接</strong>就能导入。大批量中心还能<strong>边下边做</strong>——下完一组先做一组，不等全部下完。</p>
+          <p class="lead">素材在 Google Drive 里时，不用先手动下载：粘贴<strong>公开文件夹链接</strong>就能导入，大批量中心还可以<strong>多条链接一次导入、往下追加</strong>。大批量中心还能<strong>边下边做</strong>——自己点开始后，下完一组先做一组，不等全部下完；还没下完也能先预览模板。</p>
 
           <h3>5.1 先准备：公开链接 + 密钥</h3>
           <ul>
@@ -670,7 +798,7 @@
             <table>
               <thead><tr><th>入口</th><th>怎么读</th><th>适合</th></tr></thead>
               <tbody>
-                <tr><td class="q">大批量中心「＋ 添加素材 ▾ → 网盘链接」</td><td>读<strong>整个文件夹树</strong>：根文件夹里的视频成一组，每个子文件夹自动成一组；<strong>边下边做</strong></td><td>素材多、已按子文件夹分好组</td></tr>
+                <tr><td class="q">大批量中心「＋ 添加素材 ▾ → 网盘链接」</td><td>读<strong>整个文件夹树</strong>：根文件夹里的视频成一组，每个子文件夹自动成一组；<strong>多链接可追加、已缓存直接展示；边下边做</strong></td><td>素材多、已按子文件夹分好组</td></tr>
                 <tr><td class="q">批量制作「从 Drive 导入」</td><td><strong>只读这个文件夹本身，子文件夹不读</strong>；全部下载完再制作</td><td>就一批素材、一个文件夹</td></tr>
               </tbody>
             </table>
@@ -679,17 +807,18 @@
           <h3>5.2 大批量中心导入步骤</h3>
           <ol class="steps">
             <li>点「＋ 添加素材 ▾」→「网盘链接」，顶部出现「Drive 链接」输入条。注意本地／网盘二选一，切换会清空现有组（见 4.1）。</li>
-            <li>粘贴公开文件夹链接，点「读取」（回车也可以）。读取时可「取消读取」。</li>
-            <li>读完状态条会写清几组、几个视频、共多大，图片和其他文件已跳过。各组先以「待下载」出现在表格里——这时就可以先选模板、配对、导出条数、导出目录和文案。</li>
-            <li>点「开始下载全部」。下载位置是「每次下载前问我」时，会先弹「素材下载到哪里？」（见 5.4）；选好就开始下载并边下边做。</li>
+            <li>粘贴公开文件夹链接，点「读取」（回车也可以）。<strong>可以一次粘贴多条链接一起导入，也可以之后再一条一条往下追加</strong>，已导入的组不会被替换；同一组重复粘贴只显示一次。读取时可「取消读取」。</li>
+            <li>读完状态条会写清几组、几个视频、共多大，图片和其他文件已跳过。各组先以「待下载」出现在表格里——这时就可以先选模板、配对、导出条数、导出目录和文案。<strong>之前下载过、缓存还在的组直接展示并备注「已缓存」</strong>，可以重新制作，不用重下。</li>
+            <li>点「开始下载全部」。下载位置是「每次下载前问我」时，会先弹「素材下载到哪里？」（见 5.4）；选好就开始下载。下载期间可以先预览模板；要开始制作，<strong>自己点「开始边下边做」</strong>（见 5.3），选好模板文案不会自动开做。</li>
           </ol>
           <p>批量制作页同理：点「从 Drive 导入」贴链接、读取、下载。下载时素材格子上有「排队中／下载中 N%／已下完／已缓存／下载失败」徽标；没下完点小图会提示全部下完后才能预览。全部下完自动加入素材列表，再按第 3 章选文案、条数、模板导出。</p>
 
           <h3>5.3 边下边做（只限大批量中心的 Drive 组）</h3>
           <ul>
-            <li>一组视频全部下完，这组立刻自动制作，其他组继续下载，不等整个任务下完。组名后有绿色「可先做」徽标，也可以点「制作这一组」。</li>
+            <li><strong>先预览、自己点开始</strong>：还没下到视频时，黑背景先看模板样式；第一条下载好，马上素材加模板预览，「上一条／下一条」有几条支持几条（只有一条时点不了）。模板和文案选好<strong>不会自动制作</strong>，下载照常继续，点<strong>「开始边下边做」</strong>才开始；没选齐时按钮灰色并提示先选模板和文案。</li>
+            <li>点了开始后，一组视频全部下完，这组立刻制作，其他组继续下载，不等整个任务下完。组名后有绿色「可先做」徽标，也可以点「制作这一组」。</li>
             <li>顶部主按钮合并显示进度，比如「边下边做 · 下载 N% · 已做 X/Y」「制作中 N% · 下载 N%」；下载状态条有大百分比、速度、剩余时间，按钮有「暂停／取消下载」，失败时有「重试失败项／放弃」，失败条数可点开看每条原因。</li>
-            <li><strong>自动制作的前提</strong>：已选导出目录、已选文案、文案齐全、该组导出条数大于 0。缺哪个日志里会提醒，补上后自动继续；没选模板的组会自动随机选一个并记日志。</li>
+            <li><strong>开始制作的前提</strong>：已选模板、已选文案、已选导出目录、文案齐全、该组导出条数大于 0（且每组不超过文案总数，见 4.2）。没选齐时「开始边下边做」按钮是灰的并提示缺什么，补齐再点。</li>
             <li><strong>只做 Drive 组，不和本地组混</strong>：本地组制作时 Drive 组等它做完，反之亦然；批量制作页正在导出时也等。</li>
             <li>暂停边下边做时下载继续、已下完的组先不制作，再点继续。点红色「取消」会先确认，取消后制作和下载都停下，已做好的保留。</li>
             <li>下载失败项会自动重试一次。并行下载路数在设置中心选（1–16 路，默认 12 路），改了下次下载生效。</li>
@@ -733,7 +862,7 @@
             <button type="button" data-zoom aria-label="放大查看边下边做下载状态截图">
               <img src="assets/shot-17.jpg" width="2048" height="1280" alt="边下边做进行中：顶部进度按钮、下载状态条 62%、可先做徽标、模板列变灰锁定，添加素材和选择文案按钮已隐藏" loading="lazy" />
             </button>
-            <figcaption><span class="fno">图 8｜边下边做下载状态</span>：下载状态条显示百分比、速度和剩余时间；下完的组带「可先做」徽标自动制作；制作中模板列锁定变灰，「＋ 添加素材」和「选择文案」按钮隐藏。图中数字为示例。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+            <figcaption><span class="fno">图 8｜边下边做下载状态</span>：下载状态条显示百分比、速度和剩余时间；下完的组带「可先做」徽标，自己点「开始边下边做」后制作；制作中模板列锁定变灰，「＋ 添加素材」和「选择文案」按钮隐藏。图中数字为示例。<span class="zoom-hint">（点击图片放大）</span></figcaption>
           </figure>
             <figure class="shot">
             <button type="button" data-zoom aria-label="放大查看素材下载到哪里截图">
@@ -762,7 +891,8 @@
             <li>模板按编号排成网格，每个模板一张预览卡，编号和名字写在卡片下面（比如「01 墨绿书卷」），顶部写着「使用中多少个、已停用多少个」。</li>
             <li>右上角可以<strong>搜索模板</strong>，也可以按<strong>全部状态</strong>筛选（只看使用中／只看已停用）。</li>
             <li>在批量制作页选模板时，只能选到「使用中」的模板；停用的不会出现在选择列表里。</li>
-            <li>顶部有「全部／官方／我的」分类、「＋ 新建模板」和「导入模板」按钮。想改模板样式，<strong>双击卡片</strong>进模板编辑器（第 7 章），<strong>右键卡片</strong>有更多操作（创建副本、导出、复制分享码等）。</li>
+            <li>顶部分类<strong>只保留「官方／我的」</strong>（v1.0.8 起没有「全部」），旁边是「＋ 新建模板」和「导入模板」按钮。想改模板样式，<strong>双击卡片</strong>进模板编辑器（第 7 章），<strong>右键卡片</strong>有更多操作（创建副本、导出、复制分享码等）。</li>
+            <li>「我的」里还没有自己的模板时，提示会<strong>居中显示</strong>，并可直接点<strong>导入模板</strong>；模板卡片按窗口宽度自适应列数，不再一行硬塞。</li>
           </ul>
 
           
@@ -816,7 +946,7 @@
           <div class="chapter-grid has-shots">
             <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">07</span><div><p class="chapter-tag">第 七 章</p><h2>模板编辑器与素材商店</h2></div></div>
           <div class="ch-line" aria-hidden="true"></div>
-          <p class="lead">v1.0.7 新增模板编辑器：字幕样式自己能改了——换字体、换配色、加 AI 元素、导入别人分享的模板。记住一条总规矩：<strong>官方模板只读，不能直接改；点「创建副本」复制一份到「我的」，改副本就行，官方原版永远不会被改坏。</strong></p>
+          <p class="lead">上一版新增模板编辑器：字幕样式自己能改了——换字体、换配色、加 AI 元素、导入别人分享的模板。记住一条总规矩：<strong>官方模板只读，不能直接改；点「创建副本」复制一份到「我的」，改副本就行，官方原版永远不会被改坏。</strong></p>
 
           <h3>7.1 打开编辑器：官方只读，先创建副本</h3>
           <ol class="steps">
@@ -829,15 +959,17 @@
           <h3>7.2 编辑器界面：悬浮工具条、左右两栏</h3>
           <ul>
             <li><strong>悬浮工具条</strong>：点中画布上的标题或正文，画布上方浮出一条工具条——字体、字号、颜色、加粗／斜体／下划线、对齐、效果、位置都在这里，改哪块点哪块，不用去右边翻设置。</li>
-            <li><strong>左边栏可折叠</strong>：编辑器左侧是模板列表（全部／官方／我的／搜索／新建），点「展开」看完整列表，折叠起来只剩一列图标，画布更大。左边栏顶部固定不滚，列表再长也不会把按钮顶走。</li>
+            <li><strong>左边栏可折叠</strong>：编辑器左侧是模板列表（官方／我的／搜索／新建），点「展开」看完整列表，折叠起来只剩一列图标，画布更大。左边栏顶部固定不滚，列表再长也不会把按钮顶走。</li>
             <li><strong>右边栏顶固</strong>：右侧顶部是「设计／图层／模板／素材」四个页签，固定在顶部，滚动下面的设置时页签不动，随时切换。「设计」页里还有「标题／正文／同时改两者」切换，选好再改，不会改错一块。</li>
             <li>画布上有<strong>安全区</strong>框线（只在编辑时显示，不进导出），文字别贴太边。底部可以翻文案预览、点「随机文案」换一条看效果。</li>
+            <li><strong>拖素材临时预览（v1.0.8 新增）</strong>：把一个素材拖进编辑器，就能看模板套在真实素材上的效果，不用先导出一条试。</li>
+            <li><strong>颜色框与吸色</strong>：全软件自定义颜色是小圆角颜色框，带<strong>吸色圆圈</strong>；吸色时能放大看像素和色号，取色更准。</li>
           </ul>
 
-          <h3>7.3 预设库与 428 种字体</h3>
+          <h3>7.3 预设库与 1961 种字体</h3>
           <ul>
             <li><strong>预设库（点选套用）</strong>：右边「设计」页顶部就是预设库——渐变色、文字配色组合、阴影、描边、发光、底色条样式、字体搭配、版式位置等成套预设，<strong>点一下就套用，鼠标悬停可先预览</strong>，当前选中的会高亮。套用后下面的细调（颜色、字号等）还能继续改。顶部搜索框可以搜预设，比如搜「渐变」「阴影」「字体」。</li>
-            <li><strong>428 种字体</strong>：点悬浮工具条上的字体名，弹出字体列表，共 <strong>428 种</strong>，可按分类（无衬线／衬线／展示／手写／等宽／中文／其他语言）筛，也可以搜索字体名。字体<strong>按需下载</strong>：滚动到哪种才下载哪种，下载后加密缓存在本机，离线也能用；没缓存又没网的会标「需联网下载」，连上网再选即可。字体主要来自 Google Fonts（OFL-1.1 授权）。</li>
+            <li><strong>1961 种字体</strong>：点悬浮工具条上的字体名，弹出字体列表，共 <strong>1961 种</strong>开源字体，含中文美术字和韩文字体，可按分类（无衬线／衬线／展示／手写／等宽／中文／其他语言）筛，也可以搜索字体名。<strong>第一次打开软件</strong>时会跟官方模板、在线素材一起在右上角检测，顺带把字体<strong>预览小包</strong>下载好，列表里直接显示真样式，不用悬停等；完整字体<strong>选中后才按需下载</strong>，下载后缓存在本机，离线也能用；没缓存又没网的会标「需联网下载」，连上网再选即可。</li>
           </ul>
 
           <h3>7.4 素材商店：AI 元素与水印锁定</h3>
@@ -851,9 +983,9 @@
           <h3>7.5 导入模板：文件、分享码、AI 设计代码同一入口</h3>
           <p>模板中心点<strong>「导入模板」</strong>，一个弹窗两种方式，导入的模板都进「我的」：</p>
           <ul>
-            <li><strong>方式一 · 文件</strong>：把模板包文件<strong>拖进虚线框</strong>，或点「选择文件」多选。支持批量：一次拖入多个模板包，软件自动识别里面全部模板，<strong>直接导入</strong>，不用逐个确认。</li>
+            <li><strong>方式一 · 文件</strong>：把模板包文件<strong>拖进虚线框</strong>，或点「选择文件」多选。支持批量：一次拖入多个模板包，软件自动识别里面全部模板，<strong>直接导入</strong>，不用逐个确认。<strong>Canva 导出的 PDF、SVG 也能这样批量拖入</strong>；同名 PDF 和 SVG 一起拖入会自动合并成一个模板（留白间距按 SVG 实测、字号颜色按 PDF）。</li>
             <li><strong>方式二 · 代码导入</strong>：朋友分享的<strong>分享码</strong>、AI 设计的<strong>AI 设计代码</strong>，都粘贴到<strong>同一个框</strong>里，软件自动识别是哪一种；可以一次粘贴多条，点「识别并导入」批量直接导入。</li>
-            <li><strong>用 AI 做模板（三步）</strong>：① 点弹窗右上角<strong>「复制AI提示词」</strong>，连同参考截图一起发给 AI；② AI 按格式输出 AI 设计代码（批量时一次多个）；③ 把代码粘贴到代码框，识别后直接导入。</li>
+            <li><strong>用 AI 做模板（三步）</strong>：① 点弹窗右上角<strong>「复制AI提示词」</strong>，连同参考截图一起发给 AI；② 提示词已缩短并<strong>严格要求 AI 只输出规范格式</strong>的 AI 设计代码（批量时一次多个），不要让 AI 额外解释；③ 把代码粘贴到代码框，识别后直接导入。万一 AI 回复带了说明文字或代码围栏，软件也能自动识别出里面的设计代码。</li>
             <li><strong>新模板带「新」标签</strong>：刚导入的模板卡片上带「新」标签，<strong>24 小时</strong>后自动消失，方便你找到刚导入的。</li>
             <li><strong>重名自动加序号</strong>：导入的模板和已有模板同名时，自动加 (1)、(2) 序号，<strong>不会覆盖</strong>已有模板。</li>
             <li>想把自己的模板分享给别人：在模板上右键（或编辑器里）选<strong>「复制分享码」</strong>发给对方，对方粘贴到代码框就能导入；也可以导出成模板包文件发过去。</li>
@@ -886,15 +1018,15 @@
           </figure>
             <figure class="shot">
             <button type="button" data-zoom aria-label="放大查看字体列表截图">
-              <img src="assets/shot-26.jpg" width="2048" height="1280" alt="字体弹窗：428 种按需下载，可搜索和按无衬线衬线展示手写等宽中文分类筛选，未缓存的标需联网下载" loading="lazy" />
+              <img src="assets/shot-26.jpg" width="2048" height="1280" alt="字体弹窗（上一版截图）：428 种按需下载，可搜索和按无衬线衬线展示手写等宽中文分类筛选，未缓存的标需联网下载" loading="lazy" />
             </button>
-            <figcaption><span class="fno">图 25｜428 种字体</span>：点悬浮工具条字体名打开，可搜索、按分类筛；字体按需下载并缓存，离线也能用，没缓存的标「需联网下载」。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+            <figcaption><span class="fno">图 25｜字体列表（截图为上一版）</span>：点悬浮工具条字体名打开，可搜索、按分类筛。图里是上一版 428 种；v1.0.8 已扩到 1961 种，首次打开下载预览小包后列表直接显示真样式，完整字体选中后按需下载（新图见图 32）。<span class="zoom-hint">（点击图片放大）</span></figcaption>
           </figure>
             <figure class="shot">
             <button type="button" data-zoom aria-label="放大查看导入模板弹窗截图">
               <img src="assets/shot-20.jpg" width="2048" height="1280" alt="导入模板弹窗：方式一文件拖入模板包，方式二粘贴分享码或AI设计代码同一框自动识别，右上角复制AI提示词" loading="lazy" />
             </button>
-            <figcaption><span class="fno">图 26｜导入模板</span>：左边拖入模板包文件，右边分享码和 AI 设计代码粘贴到同一个框自动识别；右上角「复制AI提示词」配合 AI 做模板。导入后带「新」标签 24 小时，重名自动加序号。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+            <figcaption><span class="fno">图 26｜导入模板</span>：左边拖入模板包文件（v1.0.8 起 Canva 的 PDF、SVG 也能拖入，同名自动合并），右边分享码和 AI 设计代码粘贴到同一个框自动识别；右上角「复制AI提示词」配合 AI 做模板，提示词严格要求只输出规范格式。导入后带「新」标签 24 小时，重名自动加序号。<span class="zoom-hint">（点击图片放大）</span></figcaption>
           </figure>
             <figure class="shot">
             <button type="button" data-zoom aria-label="放大查看临时输入文案截图">
@@ -945,7 +1077,7 @@
           <ul>
             <li><strong>勾选的文案才会用</strong>，顺序和随机都只从勾选里选，<strong>至少选 1 条</strong>。页签上显示「已选 N 条」，空行文案不显示。点一行勾选／取消，<strong>Shift 连选、按住拖动划选</strong>都可以。</li>
             <li>底部有「全选／清空」按钮（只作用于当前页签）；模板页还支持 <strong>Ctrl+A 全选、长按拖动框选</strong>。</li>
-            <li>选的比每组素材数少时，弹窗底部会提醒「不够配」；否则提示「同一组不重复文案」。导出条数比文案多时会自动重复补足（见 3.2、4.2）。</li>
+            <li>选的比每组素材数少时，弹窗底部会提醒「不够配」；否则提示「同一组不重复文案」。批量制作页导出条数比文案多时会重复补足（见 3.2）；<strong>大批量中心每组最多不超过文案总数</strong>，素材比文案多时按文案总数导出（见 4.2）。</li>
             <li>没选文案不能制作；开始制作后文案锁定，暂停也不能改（见 3.5、4.3）。</li>
           </ul>
 
@@ -983,7 +1115,8 @@
           <ul>
             <li><strong>Google Drive 云端素材</strong>（左列第一张卡）：填密钥、选并行下载路数和下载位置、清除云端素材，见 9.2、9.3。</li>
             <li><strong>软件缓存位置</strong>：素材缓存、文案、设置都保存在这里。点「打开文件夹」能直接打开这个目录，备份文案预设时来这里找。</li>
-            <li><strong>软件版本</strong>：显示当前版本（v1.0.7），点「检测版本更新」手动查新版。更新的完整流程见第 12 章。</li>
+            <li><strong>软件版本</strong>：显示当前版本（v1.0.8），点「检测版本更新」手动查新版；更新通道默认同时检测正式版和测试版，可在设置中心下拉改（见下面一条）。更新的完整流程见第 12 章。</li>
+            <li><strong>更新通道</strong>：默认<strong>同时检测正式版和测试版</strong>；下拉可改成只检测正式版、或只检测测试版，改过后按你的选择保留。检测到测试版时会先问你要不要尝试（见第 12 章）。</li>
             <li><strong>关于软件</strong>：软件名、版本号和「使用教程／打开教程」入口（左边栏设置中心下面也有），点后确认一下在浏览器新窗口打开本教程；「开源许可与声明」见 9.5。</li>
           </ul>
 
@@ -1037,9 +1170,9 @@
             <div class="ch-shots">
             <figure class="shot">
             <button type="button" data-zoom aria-label="放大查看设置中心截图">
-              <img src="assets/shot-6.jpg" width="2048" height="1280" alt="设置中心：Google Drive 云端素材卡未保存密钥、下载位置、清除云端素材、软件缓存位置、软件版本 v1.0.7、关于软件打开教程" loading="lazy" />
+              <img src="assets/shot-6.jpg" width="2048" height="1280" alt="设置中心：Google Drive 云端素材卡未保存密钥、下载位置、清除云端素材、软件缓存位置、软件版本 v1.0.8 正式版、同时检测、关于软件打开教程" loading="lazy" />
             </button>
-            <figcaption><span class="fno">图 16｜设置中心（v1.0.7）</span>：左列是「Google Drive 云端素材」卡（图里还没保存密钥）和「软件缓存位置」，右列是「软件版本 v1.0.7」和「关于软件」（含使用教程入口）；改了自动保存。<span class="zoom-hint">（点击图片放大）</span></figcaption>
+            <figcaption><span class="fno">图 16｜设置中心（v1.0.8）</span>：左列是「Google Drive 云端素材」卡（图里还没保存密钥）和「软件缓存位置」，右列是「软件版本 v1.0.8 正式版」和更新通道下拉（默认同时检测）和「关于软件」（含使用教程入口）；改了自动保存。<span class="zoom-hint">（点击图片放大）</span></figcaption>
           </figure>
             <figure class="shot">
             <button type="button" data-zoom aria-label="放大查看密钥申请教程弹窗截图">
@@ -1083,7 +1216,7 @@
                 </tr>
                 <tr>
                   <td class="q">导出条数能比素材数、文案数还大吗</td>
-                  <td>能。批量制作页在文案区填导出条数（1–500），大批量中心每组单独填；不够的素材和文案会<strong>循环重复补足</strong>，重复文案的成品文件名自动加 (2)、(3)。注意批量制作页顶部「预计导出」卡片不看导出条数（见 3.2）。</td>
+                  <td>分页面。批量制作页能：文案区填导出条数（1–500），不够的素材和文案会<strong>循环重复补足</strong>，重复文案的成品文件名自动加 (2)、(3)。大批量中心每组单独填，但<strong>每组最多不超过文案总数</strong>，素材比文案多时自动按文案总数导出。注意批量制作页顶部「预计导出」卡片不看导出条数（见 3.2、4.2）。</td>
                 </tr>
                 <tr>
                   <td class="q">字幕里的神名变了颜色，是不是出错了</td>
@@ -1220,11 +1353,11 @@
           <div class="chapter-grid has-shots">
             <div class="ch-text">          <div class="ch-head"><span class="ch-num" aria-hidden="true">12</span><div><p class="chapter-tag">第 十二 章</p><h2>更新方法</h2></div></div>
           <div class="ch-line" aria-hidden="true"></div>
-          <p class="lead">软件会<strong>自动检查新版本</strong>，不用你记着去官网看。也可以随时去设置中心点「检测版本更新」手动查。整个更新都在软件里完成，不用重新下载安装包覆盖。</p>
+          <p class="lead">软件会<strong>自动检查新版本</strong>，不用你记着去官网看。更新通道<strong>默认同时检测正式版和测试版</strong>，可在设置中心下拉改成只检测正式版或只检测测试版。也可以随时去设置中心点「检测版本更新」手动查。整个更新都在软件里完成，不用重新下载安装包覆盖。</p>
 
           <h3>12.1 有新版本时：弹窗确认</h3>
           <ol class="steps">
-            <li>检查到新版本，软件弹出<strong>「发现新版本」</strong>窗口，写清当前版本和最新版本，并附<strong>更新日志</strong>（这次改了什么），先看完再决定。</li>
+            <li>打开软件自动检测，检查到新版本会在<strong>右上角弹窗</strong>显示<strong>更新日志</strong>（这次改了什么），写清当前版本和最新版本，先看完再决定；检测到的是<strong>测试版</strong>时，会先问你要不要尝试，不想试就跳过。</li>
             <li>点<strong>「下载更新」</strong>开始下载，下载过程有进度显示；不想现在更新就点「稍后再说」，下次还会提醒。</li>
             <li><strong>更新包会先验签再安装</strong>：软件内置公钥，下载完先核对更新包的数字签名，签名对不上（包被改过或下载损坏）就<strong>拒绝安装</strong>并提示，不会把来历不明的包装上去。验签不用你操作，正常更新照常点就行；如果提示验签失败，重新下载一次，还失败就等下一个版本，不要去别处下载来路不明的安装包。</li>
             <li>下载完软件会再确认一次：点<strong>「立即重启」</strong>马上重启换成新版；或者选<strong>稍后</strong>，等你手头这批导出完、下次打开时再换。</li>
@@ -1237,7 +1370,7 @@
 
           <h3>12.2 手动检查与新模板</h3>
           <ul>
-            <li><strong>手动查软件更新</strong>：设置中心 →「检测版本更新」，或点左下角版本胶囊（写着 v1.0.7）。提示已是最新，就是暂时没有新版本。</li>
+            <li><strong>手动查软件更新</strong>：设置中心 →「检测版本更新」，或点左下角版本胶囊（写着 v1.0.8）。提示已是最新，就是暂时没有新版本。只想收正式版的，把设置中心<strong>更新通道</strong>改成「只检测正式版」即可，改过后按你的选择保留。</li>
             <li><strong>新模板和新素材是另一回事</strong>：模板中心会自动检查新模板，有新模板弹窗点「去看看」跳到最新一行，NEW 角标 3 天消失（见 6.3）；有新素材时点「去看素材」打开第一个官方模板右侧素材页先看（见 7.4）。软件更新、模板更新、素材更新互不影响，哪个先到更新哪个。</li>
             <li>更新需要联网；网络不通时检查会失败，恢复网络后再查即可，不影响日常导出。</li>
           </ul>
@@ -1255,7 +1388,7 @@
         </section>
         </main>
 
-        <p class="footer-note">批量Reels 官方使用教程 · 全 12 章（对应 v1.0.7）<br />截图为软件真实界面（示例数据），点击任意截图可放大查看。</p>
+        <p class="footer-note">批量Reels 官方使用教程 · v1.0.8 新增功能板块 ＋ 全 12 章（对应 v1.0.8）<br />图 1–27 为现有真实界面截图（示例数据，个别旧图图注已标明），图 28–35 为 v1.0.8 新功能真实界面截图；点击任意截图可放大查看。</p>
       </div>
     </div>
 
@@ -1509,7 +1642,7 @@
             crumbCurrent.textContent = (no ? no.textContent.trim() + ' · ' : '') + label;
           }
         }
-        setCurrentChapter('ch1');
+        setCurrentChapter('new108');
         if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
